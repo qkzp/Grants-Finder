@@ -1,0 +1,86 @@
+/* Grant details panel and payment rule dialog (components/detail). The shell is .ov-* in globals.css. */
+
+.dt-org { margin-bottom: var(--s-1); color: var(--c-text-3); font-size: 15px; overflow-wrap: anywhere; }
+
+/* Deadline and amount: the two facts a team reads first. */
+.dt-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin: 0; }
+.dt-summary dt { margin-bottom: var(--s-1); color: var(--c-text-3); font-size: 14px; font-weight: 600; }
+.dt-summary dd { margin: 0; overflow-wrap: anywhere; }
+.dt-summary .dt-big { font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+.dt-summary .dt-timing { margin-top: var(--s-1); color: var(--c-text-2); font-size: 15px; }
+.dt-summary .dt-timing[data-urgency="now"] { color: var(--c-red); font-weight: 700; }
+.dt-summary .dt-timing[data-urgency="soon"] { color: var(--c-amber); font-weight: 600; }
+
+.dt-closed { margin-top: var(--s-3); padding: 12px var(--s-3); border-radius: var(--r); background: var(--c-bg-2); font-weight: 600; }
+
+.dt-calendar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-3); }
+.dt-status { color: var(--c-green); font-size: 15px; font-weight: 600; }
+.dt-status[data-error] { color: var(--c-red); }
+
+/* Pay-first warning and the rule itself: red bar and tint. */
+.dt-alert, .dt-rule { padding: var(--s-3); border-left: 4px solid var(--c-red); background: var(--c-red-soft); }
+.dt-alert { margin-top: var(--s-4); overflow-wrap: anywhere; }
+.dt-alert h3 { margin-bottom: var(--s-2); color: var(--c-red); font-size: 18px; }
+.dt-alert ol { margin: var(--s-3) 0 0; padding-left: 22px; list-style: decimal; }
+.dt-alert li + li { margin-top: var(--s-2); }
+
+.dt-section { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--c-line); overflow-wrap: anywhere; }
+.dt-section h3 { margin-bottom: var(--s-3); font-size: 18px; }
+
+.dt-facts { margin: 0; }
+.dt-facts > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s-1) var(--s-3); padding-block: var(--s-2); }
+.dt-facts > div:first-child { padding-top: 0; }
+.dt-facts dt { color: var(--c-text-3); }
+.dt-facts dd { margin: 0; }
+
+.dt-list { margin: 0; padding-left: 20px; list-style: disc; }
+.dt-list li + li { margin-top: var(--s-2); }
+.dt-list li::marker { color: var(--c-text-3); }
+
+/* Open questions: one tinted box with a single title, not a label per item. */
+.dt-verify { margin-top: var(--s-4); padding: var(--s-3); border-radius: var(--r); background: var(--c-amber-soft, #fdf4e3); }
+.dt-verify-title { margin-bottom: var(--s-2); color: var(--c-amber); font-weight: 700; }
+.dt-verify li::marker { color: var(--c-amber); }
+
+.dt-about { margin-top: var(--s-4); overflow-wrap: anywhere; }
+
+.dt-community { margin-top: var(--s-3); color: var(--c-text-2); font-size: 15px; }
+
+/* Footer: save on the left, apply takes the rest. */
+.dt-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); width: 100%; }
+.dt-actions .dt-apply { flex: 1 1 220px; }
+.dt-actions .dt-save[data-saved] { border-color: var(--c-accent); background: var(--c-accent-soft); color: var(--c-accent); }
+
+/* Payment rule timeline */
+.dt-steps { margin: 0; padding: 0; list-style: none; counter-reset: dt-step; }
+.dt-steps li { position: relative; padding-left: 44px; counter-increment: dt-step; }
+.dt-steps li + li { margin-top: var(--s-3); }
+.dt-steps li::before {
+  content: counter(dt-step);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dt-step-title { font-weight: 700; }
+.dt-step-text { color: var(--c-text-2); }
+.dt-note { margin-top: var(--s-4); color: var(--c-text-3); font-size: 15px; }
+
+@media (max-width: 479px) {
+  .dt-summary { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .dt-facts > div { grid-template-columns: minmax(0, 1fr); }
+  .dt-calendar .btn { width: 100%; }
+}
+
+/* Phones: the shell makes footer buttons full width, so the two stack. */
+@media (max-width: 639px) {
+  .dt-actions .dt-apply { flex-basis: 100%; }
+}

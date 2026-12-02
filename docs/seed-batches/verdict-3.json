@@ -1,0 +1,177 @@
+[
+ {
+  "seedKey": "mid-atlantic-robotics-frc-team-grants",
+  "verdict": "keep",
+  "reason": "Page and region (about page) confirmed; rookie/emergency any time. 2027 offering and rules PDF (404) unconfirmed, already flagged"
+ },
+ {
+  "seedKey": "moe365-amoeba-ftc-support",
+  "verdict": "drop",
+  "reason": "A team-run program, not a funder: no application or amount, roster is 2024-25, and it is itself seeking sponsors and a new home; current team funding not shown"
+ },
+ {
+  "seedKey": "alabama-alsde-robotics-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed; FY27 (Sep 30, 2026) cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "openDate": null,
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "maryland-msde-robotics-grant",
+  "verdict": "keep",
+  "reason": "2026 fiscal note confirms program, eligibility and $350k minimum. MSDE page returns 403: dates and apply page unverified"
+ },
+ {
+  "seedKey": "nh-robotics-education-development-program",
+  "verdict": "keep",
+  "reason": "Statute confirms eligibility and uses. Weak: NH DOE page 403, so no evidence of a recent funded cycle"
+ },
+ {
+  "seedKey": "virginia-stem-c-competition-team-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed on FIRST Chesapeake guide (VDOE page 403); 2026-27 (Sep 18, 2026) cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "readyct-ct-robotics-rookie-hardship-grants",
+  "verdict": "keep",
+  "reason": "Hardship path on ReadyCT page and form; rookie grants confirmed in the Feb 2026 CT DECD press release. Rookie apply method unpublished"
+ },
+ {
+  "seedKey": "first-chesapeake-frc-hardship-rookie-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed; Sep 11, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "pfr-google-org-ftc-grant-pennsylvania",
+  "verdict": "keep",
+  "reason": "Criteria, amounts, first-come funding confirmed"
+ },
+ {
+  "seedKey": "pa-pde-philadelphia-robotics-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed; Sep 30, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "pa-pde-western-pa-ftc-grant",
+  "verdict": "fix",
+  "reason": "Confirmed, but page says funds go to a school or nonprofit, not independent teams",
+  "fix": {
+   "eligibleOrgTypes": [
+    "PUBLIC_CHARTER_SCHOOL",
+    "PRIVATE_SCHOOL",
+    "NONPROFIT_501C3"
+   ]
+  }
+ },
+ {
+  "seedKey": "georgia-first-google-ftc-grant",
+  "verdict": "keep",
+  "reason": "Confirmed. URGENT: ends Nov 30, 2026 (tomorrow) or when funds run out"
+ },
+ {
+  "seedKey": "tva-bicentennial-volunteers-robotics-award",
+  "verdict": "keep",
+  "reason": "Amounts, eligibility, 2026 window, uses confirmed; state list not on this page"
+ },
+ {
+  "seedKey": "wisconsin-dpi-robotics-league-participation-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed; Oct 5, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "indiana-idoe-k12-robotics-competition-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed in the 2026-27 guidance PDF; May 15, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "openDate": null,
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "utah-stem-action-center-competition-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed (page gives Aug 1-31 annually without a year); Aug 31, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "openDate": null,
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "high-tech-kids-minnesota-team-grants",
+  "verdict": "keep",
+  "reason": "Funding page says open, form says closed; record states the conflict and has no dates"
+ },
+ {
+  "seedKey": "high-tech-kids-lean-leadership-lab-ftc-grant",
+  "verdict": "keep",
+  "reason": "$500, Mar 31, 2027 confirmed"
+ },
+ {
+  "seedKey": "ortop-oregon-team-support-award",
+  "verdict": "keep",
+  "reason": "2026-27 application listed open; no amount or deadline"
+ },
+ {
+  "seedKey": "first-in-michigan-fll-challenge-rookie-grant",
+  "verdict": "keep",
+  "reason": "Confirmed open for 2026-27"
+ },
+ {
+  "seedKey": "first-in-michigan-ftc-rookie-team-grant",
+  "verdict": "keep",
+  "reason": "Confirmed, including do-not-pay warning and $660"
+ },
+ {
+  "seedKey": "kc-stem-alliance-ftc-team-grant",
+  "verdict": "fix",
+  "reason": "Facts confirmed; Sep 18, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "kc-stem-alliance-frc-team-grant",
+  "verdict": "fix",
+  "reason": "Deadline TBD and no FRC application link two months after the Sep 21 open; openDate would show it as Open Now",
+  "fix": {
+   "openDate": null
+  }
+ },
+ {
+  "seedKey": "iowa-stem-scale-up-first-tech-challenge",
+  "verdict": "fix",
+  "reason": "Facts confirmed; Mar 10, 2026 cycle closed and no next dates announced, so dates must be null",
+  "fix": {
+   "dueDate": null
+  }
+ },
+ {
+  "seedKey": "triangle-communications-youth-technology-grant",
+  "verdict": "keep",
+  "reason": "Up to $500, Feb 15 (no year) confirmed"
+ },
+ {
+  "seedKey": "south-dakota-space-grant-dan-swets-robotics-materials-award",
+  "verdict": "keep",
+  "reason": "$5,000 max per application, due Jan 22, 2027 confirmed"
+ },
+ {
+  "seedKey": "wyoming-space-grant-robotics-tech-funding",
+  "verdict": "keep",
+  "reason": "Up to $500, rolling until funds exhausted confirmed"
+ }
+]

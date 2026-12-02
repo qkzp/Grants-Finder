@@ -1,0 +1,163 @@
+/* results (rs-) */
+.rs-root { min-height: 320px; padding-top: var(--s-3); }
+.rs-list { transition: opacity var(--dur) var(--ease); }
+/* The delay keeps quick refreshes from flashing. */
+.rs-list[aria-busy="true"] { opacity: 0.55; transition-delay: 120ms; }
+
+.rs-group + .rs-group { margin-top: var(--s-5); }
+
+.rs-heading {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-3) 0 var(--s-2);
+  border-bottom: 2px solid var(--c-text);
+  background: var(--c-bg);
+  /* Covers the 8px the rows bleed past the heading, so they do not peek out while it is stuck. */
+  box-shadow: -8px 0 0 var(--c-bg), 8px 0 0 var(--c-bg);
+  font-size: 20px;
+  font-weight: 700;
+}
+.rs-heading-count { color: var(--c-text-3); font-size: 16px; font-weight: 500; }
+.rs-group-flat { border-top: 2px solid var(--c-text); }
+
+/* Rows bleed 8px into the gutter so hover and focus have room while text stays aligned. */
+.rs-rows { margin: 0 calc(-1 * var(--s-2)); padding: 0; list-style: none; }
+.rs-item {
+  border-bottom: 1px solid var(--c-line);
+  /* Skips layout and paint for off-screen rows once long lists are expanded. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 112px;
+}
+.rs-item-leaving { overflow: hidden; }
+
+.rs-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) minmax(0, 200px) auto;
+  grid-template-areas:
+    "when main amount save"
+    "when pay  amount save";
+  grid-template-rows: auto 1fr;
+  column-gap: var(--s-4);
+  align-items: start;
+  padding: 20px var(--s-2);
+  transition: background-color var(--dur) var(--ease);
+}
+.rs-item .rs-row:hover { background: var(--c-bg-2); }
+
+.rs-when { grid-area: when; display: flex; flex-direction: column; gap: 2px; min-width: 0; margin: 0; }
+.rs-when-main { font-weight: 700; line-height: 1.35; }
+.rs-when-sub { color: var(--c-text-3); font-size: 14px; line-height: 1.4; }
+.rs-when[data-tone="urgent"] .rs-when-main { color: var(--c-red); }
+.rs-when[data-tone="soon"] .rs-when-main { color: var(--c-amber); }
+.rs-when[data-tone="muted"] .rs-when-main { color: var(--c-text-3); }
+
+.rs-main { grid-area: main; min-width: 0; }
+.rs-title { font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.rs-title-btn {
+  display: inline;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  scroll-margin-block: 64px var(--s-5); /* html already pads for the header; this clears the group heading */
+}
+.rs-title-btn::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+.rs-row:hover .rs-title-btn { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+/* The focus ring wraps the whole clickable row. */
+.rs-title-btn:focus-visible { outline: none; }
+.rs-title-btn:focus-visible::after { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+
+.rs-org { margin-top: var(--s-1); color: var(--c-text-2); overflow-wrap: anywhere; }
+.rs-community { color: var(--c-text-3); font-size: 14px; }
+
+.rs-amount { grid-area: amount; min-width: 0; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+
+.rs-pay {
+  grid-area: pay;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: var(--s-2);
+  color: var(--c-red);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.rs-pay svg { flex: none; margin-top: 2px; }
+
+.rs-save {
+  grid-area: save;
+  position: relative;
+  z-index: 1; /* above the title's stretched click area */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: var(--r);
+  background: var(--c-bg);
+  font-size: 15px;
+  font-weight: 600;
+  scroll-margin-block: 64px var(--s-5); /* html already pads for the header; this clears the group heading */
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.rs-save:hover { border-color: var(--c-text); }
+.rs-save[aria-pressed="true"] { border-color: var(--c-accent); background: var(--c-accent-soft); color: var(--c-accent); }
+
+.rs-more { width: 100%; margin-top: var(--s-3); }
+.rs-more-count { color: var(--c-text-3); font-weight: 500; }
+
+/* Empty and error */
+.rs-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-block: 1px solid var(--c-line);
+  color: var(--c-text-2);
+}
+.rs-message-title { color: var(--c-text); font-size: 22px; }
+
+/* Loading skeleton */
+.rs-bone {
+  display: block;
+  max-width: 100%;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--c-line);
+  animation: rs-pulse 1.4s ease-in-out infinite alternate;
+}
+.rs-bone-heading { width: 140px; height: 22px; }
+.rs-bone-when { width: 110px; margin-top: 4px; }
+.rs-bone-title { width: 80%; height: 18px; margin-top: 3px; }
+.rs-bone-org { width: 45%; margin-top: 12px; }
+.rs-bone-amount { width: 90px; margin-top: 4px; }
+@keyframes rs-pulse { to { opacity: 0.4; } }
+
+@media (max-width: 759px) {
+  .rs-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "when   save"
+      "main   main"
+      "amount amount"
+      "pay    pay";
+    grid-template-rows: auto;
+    column-gap: var(--s-3);
+    padding-block: var(--s-3);
+  }
+  .rs-when { align-self: center; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-2); }
+  .rs-main, .rs-amount { margin-top: var(--s-2); }
+  /* Skeleton rows have no save button to size the first line. */
+  .rs-bone-when, .rs-bone-amount { margin-top: 0; }
+}

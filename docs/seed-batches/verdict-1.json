@@ -1,0 +1,229 @@
+[
+  {
+    "seedKey": "td-charitable-foundation-regional-grant",
+    "verdict": "fix",
+    "reason": "Dates and eligibility confirmed; remove the older-guide $5,000 note, not supported by any current source.",
+    "fix": {
+      "confirmationNeeded": [
+        "Must be in a community TD Bank serves, not just a listed state",
+        "A team limited to its own members may be seen as not open to the public",
+        "Private schools need 501(c)(3) status",
+        "Do not request travel costs"
+      ]
+    }
+  },
+  {
+    "seedKey": "walmart-spark-good-local-grant",
+    "verdict": "keep",
+    "reason": "Official page matches; last day to submit Nov 30, 2026 (closes tomorrow)."
+  },
+  {
+    "seedKey": "wsfs-foundation-community-grant",
+    "verdict": "keep",
+    "reason": "Matches: 2026 closed, check back December; STEM access listed; 10 counties DE/PA/NJ."
+  },
+  {
+    "seedKey": "costco-charitable-contributions",
+    "verdict": "keep",
+    "reason": "Eligibility, 10% cap, lead time and rolling review confirmed."
+  },
+  {
+    "seedKey": "fmfcu-foundation-classroom-mini-grant",
+    "verdict": "keep",
+    "reason": "Guide matches; 2025-26 deadline passed, null dates correct. Foundation site returned 403, so 2026-27 unconfirmed (could be Nov 30)."
+  },
+  {
+    "seedKey": "dominion-energy-charitable-foundation-grant",
+    "verdict": "keep",
+    "reason": "Cycles, amounts, states and counties confirmed."
+  },
+  {
+    "seedKey": "smeco-community-contribution",
+    "verdict": "keep",
+    "reason": "Page matches; no dates or amounts published."
+  },
+  {
+    "seedKey": "pseg-foundation-neighborhood-partners",
+    "verdict": "fix",
+    "reason": "Eligibility links to nj.pseg.com/serviceterritory, which is New Jersey only; PSEG Long Island is listed separately. NY not supported.",
+    "fix": {
+      "eligibleStates": [
+        "NJ"
+      ],
+      "confirmationNeeded": [
+        "Organization and program must be in PSE&G's New Jersey service territory or Salem County",
+        "PSEG will not be the sole funder of a request",
+        "Government-run schools may be excluded; apply through a 501(c)(3)"
+      ]
+    }
+  },
+  {
+    "seedKey": "oceanfirst-foundation-general-support-grant",
+    "verdict": "keep",
+    "reason": "Eligibility, counties, exclusions and 2027 reopening confirmed."
+  },
+  {
+    "seedKey": "community-foundation-frederick-county-impact-grant",
+    "verdict": "keep",
+    "reason": "Window, $500 minimum and applicant types confirmed."
+  },
+  {
+    "seedKey": "burns-mcdonnell-foundation-stem-grant",
+    "verdict": "fix",
+    "reason": "State list omits states with schools within 75 miles of listed cities (e.g. DE near Philadelphia, OR near Vancouver WA). Added by geography, not stated on the page.",
+    "fix": {
+      "eligibleStates": [
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "VA",
+        "WA",
+        "WI",
+        "WV"
+      ]
+    }
+  },
+  {
+    "seedKey": "air-space-forces-association-educator-grant",
+    "verdict": "keep",
+    "reason": "Guidelines confirm up to $600, Sep 1 - Dec 15; rules list robotics supplies."
+  },
+  {
+    "seedKey": "afcea-gravely-paige-stem-teacher-grant",
+    "verdict": "keep",
+    "reason": "Amount and eligibility confirmed; shows closed."
+  },
+  {
+    "seedKey": "afcea-shrader-high-school-stem-grant",
+    "verdict": "keep",
+    "reason": "Amount and eligibility confirmed (2026/2027); closed."
+  },
+  {
+    "seedKey": "afcea-ciena-stem-teacher-grant",
+    "verdict": "keep",
+    "reason": "Amount, eligibility and volunteer mention confirmed; closed."
+  },
+  {
+    "seedKey": "tva-stem-classroom-award",
+    "verdict": "keep",
+    "reason": "2026-27 dates, amounts and eligibility confirmed."
+  },
+  {
+    "seedKey": "honda-programmatic-funding-education",
+    "verdict": "fix",
+    "reason": "2027 FAQ: requests $25,000-$100,000, mainly orgs with budgets over $500,000 (borderline fit for teams). NCES schools not limited to public.",
+    "fix": {
+      "amountMin": 25000,
+      "amountMax": 100000,
+      "amountDisplay": "$25,000 – $100,000",
+      "description": "Honda funds nonprofit and school programs in 16 states and D.C.; its education pillar supports programs that build the future manufacturing workforce. Requests run $25,000 to $100,000 and go mainly to organizations with annual budgets over $500,000. The 2027 cycle ran October 1 to 31, 2026 and the next is not announced. Apply through a school district or large nonprofit and frame the program as manufacturing and engineering skills development.",
+      "eligibleOrgTypes": [
+        "PUBLIC_CHARTER_SCHOOL",
+        "PRIVATE_SCHOOL",
+        "NONPROFIT_501C3",
+        "INDEPENDENT_COMMUNITY"
+      ],
+      "qualifications": [
+        "501(c)(3), organization with a tax-exempt fiscal sponsor, or NCES-listed school or district",
+        "Eligibility quiz required before applying",
+        "Requests range from $25,000 to $100,000"
+      ],
+      "confirmationNeeded": [
+        "Primarily funds organizations with annual operating budgets over $500,000",
+        "Athletic teams and private clubs are not funded; confirm a robotics program fits",
+        "Program must serve an eligible state and align with a Honda funding pillar"
+      ],
+      "sourceUrl": "https://www.cybergrants.com/hondacsr/Honda_and_Honda_USA_Foundation_Funding_FAQs.pdf"
+    }
+  },
+  {
+    "seedKey": "aep-teacher-vision-grant",
+    "verdict": "keep",
+    "reason": "Amounts and eligibility confirmed; no deadline posted."
+  },
+  {
+    "seedKey": "nc-electric-cooperatives-bright-ideas",
+    "verdict": "keep",
+    "reason": "Closed until April 2027; eligibility confirmed."
+  },
+  {
+    "seedKey": "frs-rural-community-grant",
+    "verdict": "keep",
+    "reason": "Amounts, match, exclusions and robotics awardee confirmed."
+  },
+  {
+    "seedKey": "valley-telecom-classroom-champion",
+    "verdict": "keep",
+    "reason": "Amount, robotics examples and closed status confirmed."
+  },
+  {
+    "seedKey": "y12-cns-stem-classroom-grant",
+    "verdict": "keep",
+    "reason": "Counties, amount conflict and dates confirmed."
+  },
+  {
+    "seedKey": "orau-education-grant",
+    "verdict": "keep",
+    "reason": "Counties and robotics kit purchases confirmed; no dates published."
+  },
+  {
+    "seedKey": "discovere-engineers-week-outreach-grant",
+    "verdict": "keep",
+    "reason": "Amounts, eligibility and closed status confirmed."
+  },
+  {
+    "seedKey": "voya-unsung-heroes-award",
+    "verdict": "keep",
+    "reason": "Guide confirms awards and April 18 (no year); page still invites applications."
+  },
+  {
+    "seedKey": "solidworks-first-team-sponsorship",
+    "verdict": "keep",
+    "reason": "Offer confirmed; FRC Kit of Parts shows valid through Aug 31, 2027."
+  },
+  {
+    "seedKey": "autodesk-education-first-teams",
+    "verdict": "keep",
+    "reason": "FTC docs and FRC Kit of Parts confirm free renewable access."
+  },
+  {
+    "seedKey": "altium-first-team-sponsorship",
+    "verdict": "keep",
+    "reason": "Official page matches."
+  }
+]

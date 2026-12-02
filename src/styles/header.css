@@ -1,0 +1,135 @@
+/* Site header, page title, team-profile sentence and filter row (components/header). */
+
+/* Keep focused and anchored content clear of the sticky header. */
+html { scroll-padding-top: calc(var(--header-h) + var(--s-2)); }
+
+.hd-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-bg);
+}
+.hd-header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); height: 100%; }
+.hd-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  font-family: var(--font-display), var(--font);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.hd-mark { flex: none; width: 28px; height: 28px; fill: var(--c-accent); }
+.hd-wordmark-text { display: flex; flex-wrap: wrap; column-gap: 0.28em; min-width: 0; }
+.hd-wordmark-first { color: var(--c-accent); }
+.hd-title { font-family: var(--font-display), var(--font); }
+.hd-actions { display: flex; flex: none; align-items: center; gap: var(--s-2); }
+.hd-actions .btn { white-space: nowrap; }
+.hd-add:hover { background: var(--c-bg-2); }
+
+/* Title and sentence */
+.hd-profile { padding-top: var(--s-6); }
+.hd-title { font-size: clamp(28px, 5.5vw, 42px); font-weight: 800; text-wrap: balance; }
+.hd-sentence { margin-top: var(--s-4); font-size: clamp(20px, 3vw, 26px); font-weight: 500; line-height: 2.2; }
+.hd-nowrap { white-space: nowrap; }
+
+/* A blank in the sentence (a Select trigger). Dashed underline until filled in. */
+.hd-blank {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  max-width: calc(100% - 8px); /* leaves room for the full stop */
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 8px;
+  border: 0;
+  border-bottom: 2px dashed var(--c-accent);
+  border-radius: var(--r) var(--r) 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--c-accent);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+  cursor: pointer;
+}
+.hd-blank[data-size="default"] { height: auto; min-height: 44px; }
+.hd-blank[data-set="true"] { border-bottom-style: solid; background: var(--c-accent-soft); }
+.hd-blank:hover { background: var(--c-accent-soft); }
+.hd-blank [data-slot="select-value"] { display: inline; overflow: visible; }
+.hd-blank svg { width: 18px; height: 18px; color: var(--c-accent); opacity: 1; }
+
+/* Filter row */
+.hd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+.hd-field { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.hd-field-search { flex: 1 1 220px; }
+.hd-field-select { flex: 0 1 220px; }
+.hd-label { color: var(--c-text-3); font-size: 14px; font-weight: 600; }
+.hd-more { display: contents; }
+.hd-more-toggle { display: none; }
+.hd-toggles { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-4); width: 100%; }
+.hd-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+/* globals.css sets button colour unlayered, so the checked state is restated here. */
+.hd-toggle .check { background: var(--c-bg); }
+.hd-toggle .check[data-state="checked"] { border-color: var(--c-accent); background: var(--c-accent); color: var(--c-on-accent); }
+.hd-clear { margin-left: auto; padding: 0; }
+
+/* Result count and payment rule */
+.hd-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--s-3);
+  margin-top: var(--s-3);
+  padding-block: var(--s-2);
+  border-top: 1px solid var(--c-line);
+}
+.hd-count { min-height: 1.5em; font-weight: 700; }
+.hd-rule { margin-left: auto; padding: 0; text-align: right; }
+
+.hd-clear-phone { display: none; }
+
+@media (max-width: 639px) {
+  .hd-clear { display: none; }
+  .hd-clear-phone { display: inline-flex; align-items: center; padding: 0; }
+  .hd-wordmark { gap: 8px; font-size: 16px; }
+  .hd-wordmark-text { flex-direction: column; white-space: nowrap; }
+  .hd-mark { width: 24px; height: 24px; }
+  .hd-actions { gap: var(--s-1); }
+  .hd-actions .btn { padding-inline: 8px; font-size: 14px; }
+
+  .hd-profile { padding-top: var(--s-4); }
+  .hd-sentence { margin-top: var(--s-3); }
+
+  .hd-filters { flex-direction: column; align-items: stretch; margin-top: var(--s-4); }
+  .hd-field-search, .hd-field-select { flex: none; }
+  .hd-more-toggle { display: inline-flex; }
+  .hd-more { display: flex; flex-direction: column; gap: var(--s-3); }
+  .hd-more[data-open="false"] { display: none; }
+
+  .hd-rule { margin-left: 0; text-align: left; }
+}
+
+/* Narrowest phones: keeps the wordmark to two lines. */
+@media (max-width: 359px) {
+  .hd-wordmark { gap: 6px; font-size: 14px; }
+  .hd-mark { width: 20px; height: 20px; }
+  .hd-actions .btn { padding-inline: 6px; font-size: 13px; }
+}

@@ -1,0 +1,178 @@
+[
+ {
+  "seedKey": "mastercam-first-robotics-sponsorship",
+  "verdict": "keep",
+  "reason": "KoP page confirms free annual licenses, expiry 2027-10-31; Mastercam page has agreement and sign-up."
+ },
+ {
+  "seedKey": "mathworks-first-robotics-software",
+  "verdict": "keep",
+  "reason": "MathWorks page (still 2026) and KoP (to 2027-08-31) confirm."
+ },
+ {
+  "seedKey": "ni-labview-frc-teams",
+  "verdict": "keep",
+  "reason": "KoP confirms LabVIEW/Multisim, expiry 2028-01-31; ni.com/frc loads."
+ },
+ {
+  "seedKey": "siemens-solid-edge-first-teams",
+  "verdict": "keep",
+  "reason": "Free Solid Edge confirmed; $1,000 sponsorship shown closed. Page resources labeled 2024."
+ },
+ {
+  "seedKey": "monday-com-first-teams-account",
+  "verdict": "keep",
+  "reason": "KoP and monday page confirm free FRC/FTC account, expiry 2027-12-31 per KoP."
+ },
+ {
+  "seedKey": "te-connectivity-first-sample-program",
+  "verdict": "keep",
+  "reason": "TE page confirms samples/voucher and email rule; KoP confirms expiry 2027-09-30."
+ },
+ {
+  "seedKey": "swyft-frc-apriltag-pack",
+  "verdict": "keep",
+  "reason": "Confirmed; sold out, restock about Nov 28-30; KoP expiry 2027-11-01."
+ },
+ {
+  "seedKey": "igus-young-engineers-support",
+  "verdict": "fix",
+  "reason": "igus limits support to high school/college students; FLL ages do not fit.",
+  "fix": {
+   "eligiblePrograms": [
+    "FTC",
+    "FRC"
+   ]
+  }
+ },
+ {
+  "seedKey": "fabworks-sponsorship-program",
+  "verdict": "keep",
+  "reason": "Page confirms FTC/FRC, benefits, one-year term; no purchase required."
+ },
+ {
+  "seedKey": "protocase-student-sponsorship",
+  "verdict": "fix",
+  "reason": "Protocase limits to high school/technical/university students; FLL ages do not fit.",
+  "fix": {
+   "eligiblePrograms": [
+    "FTC",
+    "FRC"
+   ]
+  }
+ },
+ {
+  "seedKey": "allpcb-student-sponsorship",
+  "verdict": "keep",
+  "reason": "Confirmed, can be full cost. Borderline: issued as coupon, shipping extra, no dates shown."
+ },
+ {
+  "seedKey": "nextpcb-educational-project-sponsorship",
+  "verdict": "keep",
+  "reason": "Page confirms tiers up to full coverage, shipping, competition teams."
+ },
+ {
+  "seedKey": "intuitive-foundation-first-robotics-grant",
+  "verdict": "keep",
+  "reason": "Rules and window dates confirmed; 2027 cycle closed."
+ },
+ {
+  "seedKey": "argosy-california-frc-new-team-grant",
+  "verdict": "keep",
+  "reason": "cafirst.org confirms $3,000, 10/12/26, rookies."
+ },
+ {
+  "seedKey": "pge-foundation-first-team-grant",
+  "verdict": "keep",
+  "reason": "cafirst.org confirms FTC/FRC, 10/14/26, no amount."
+ },
+ {
+  "seedKey": "google-ftc-grant-georgia",
+  "verdict": "keep",
+  "reason": "Form confirms amounts and criteria; closes 2026-11-30 (tomorrow) or when funds run out."
+ },
+ {
+  "seedKey": "msoe-first-team-sponsorship",
+  "verdict": "keep",
+  "reason": "Confirmed $500, WI/IL, closes Dec 1 noon CST."
+ },
+ {
+  "seedKey": "first-texas-team-grant",
+  "verdict": "fix",
+  "reason": "Page shows no season, open status, or rolling-basis wording.",
+  "fix": {
+   "title": "FIRST in Texas Team Grant",
+   "description": "One application is considered for all of FIRST in Texas's statewide sponsor funds. Awards typically go to the team's FIRST Dashboard for registration and Storefront purchases. Teams sign in with the email FIRST HQ has on file and request a grant for each team. The page lists no season, deadline or application status.",
+   "confirmationNeeded": [
+    "Some sponsor funds are limited by program, location, school or organization type",
+    "Ask texasinfo@firstinspires.org which programs are funded and how payment timing works",
+    "No season, deadline or open status is posted; confirm applications are being accepted"
+   ]
+  }
+ },
+ {
+  "seedKey": "frc-team-support-grant",
+  "verdict": "keep",
+  "reason": "FIRST page confirms 10/1-10/25/26, closed."
+ },
+ {
+  "seedKey": "first-in-michigan-frc-new-team-grant",
+  "verdict": "keep",
+  "reason": "Page confirms rookie only, due 2026-12-31."
+ },
+ {
+  "seedKey": "hsc-first-robotics-grant",
+  "verdict": "keep",
+  "reason": "Page confirms 10/12-11/30/26 (closes tomorrow) and eligibility."
+ },
+ {
+  "seedKey": "autodesk-first-in-michigan-team-grant",
+  "verdict": "keep",
+  "reason": "FTC page confirms $325/$1,000, quarterly review."
+ },
+ {
+  "seedKey": "kettering-gmi-alumni-robotics-sponsorship",
+  "verdict": "keep",
+  "reason": "Page confirms high school teams, Oct 1-Nov 6, no year or amount."
+ },
+ {
+  "seedKey": "aiaa-foundation-classroom-grant",
+  "verdict": "fix",
+  "reason": "AIAA membership page says K-12 educator membership is free (https://aiaa.org/membership/types-of-membership/educator-membership/).",
+  "fix": {
+   "qualifications": [
+    "K-12 classroom teacher; funds are paid to the school",
+    "Must be an AIAA Educator Associate member (free for K-12 educators) before receiving the grant",
+    "Up to two grants per school per calendar year"
+   ],
+   "confirmationNeeded": [
+    "Join AIAA as an educator member (free) before receiving the grant",
+    "Competition fees, travel and promotional shirts are not funded",
+    "Project needs a clear aerospace emphasis"
+   ]
+  }
+ },
+ {
+  "seedKey": "pathfinder-foundation-stem-grant",
+  "verdict": "fix",
+  "reason": "Fixed application windows, so not apply-any-time.",
+  "fix": {
+   "frequency": "QUARTERLY"
+  }
+ },
+ {
+  "seedKey": "motorola-solutions-foundation-annual-grant",
+  "verdict": "keep",
+  "reason": "FAQ/priorities PDFs confirm dates, $50k, applicants. States are priority locations, not stated as a hard limit."
+ },
+ {
+  "seedKey": "delaware-grant-in-aid-fy2028",
+  "verdict": "keep",
+  "reason": "Dates (closes 2026-12-04 3pm) and rules confirmed."
+ },
+ {
+  "seedKey": "dfsme-mini-grant",
+  "verdict": "keep",
+  "reason": "Page confirms $100-$500, monthly review from Oct 2026."
+ }
+]

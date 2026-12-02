@@ -1,0 +1,44 @@
+/* "Add a grant" form (components/submit). Controls use the shared .control, .menu, .check and .btn. */
+.sf-form { position: relative; display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
+.sf-intro { color: var(--c-text-2); }
+
+/* Sections: a strong rule and a title, then fields. */
+.sf-section { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; padding-top: var(--s-4); border-top: 2px solid var(--c-text); }
+.sf-heading { font-size: 20px; }
+
+.sf-field, .sf-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sf-group { margin: 0; padding: 0; border: 0; }
+.sf-label { font-size: 16px; font-weight: 600; line-height: 1.35; }
+legend.sf-label { padding: 0; margin-bottom: 6px; }
+.sf-optional { font-weight: 400; color: var(--c-text-3); }
+.sf-hint { font-size: 14px; line-height: 1.45; color: var(--c-text-3); }
+.sf-error { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--c-red); }
+.control.sf-textarea { min-height: 96px; resize: vertical; }
+
+.sf-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-3); align-items: start; }
+
+.sf-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s-3); }
+.sf-choice { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; padding-block: var(--s-1); line-height: 1.35; cursor: pointer; }
+.sf-choice span { min-width: 0; overflow-wrap: anywhere; }
+.sf-choice .check[aria-invalid="true"] { border-color: var(--c-red); }
+
+.sf-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 var(--s-3); max-height: 264px; overflow-y: auto; padding: var(--s-1) var(--s-2); border: 1px solid var(--c-line); border-radius: var(--r); }
+
+/* Error banner and summary */
+.sf-alert { padding: var(--s-3); border-left: 3px solid var(--c-red); background: var(--c-red-soft); overflow-wrap: anywhere; }
+.sf-alert-title { font-size: 16px; color: var(--c-red); }
+.sf-alert-list { margin: var(--s-1) 0 0; padding: 0; list-style: none; }
+.sf-alert-link { display: flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Success */
+.sf-success { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding-block: var(--s-4); }
+.sf-success-title { font-size: 24px; }
+.sf-success-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+
+@media (min-width: 640px) {
+  .sf-pair, .sf-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .sf-success-actions { flex-direction: column; align-self: stretch; }
+}

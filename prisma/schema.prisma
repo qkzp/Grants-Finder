@@ -1,0 +1,111 @@
+// FIRST Grant Finder — Prisma schema (Prisma ORM 7, PostgreSQL / Neon).
+// The connection URL lives in prisma.config.ts (DATABASE_URL), not here.
+// Enum values are mirrored as string-literal unions in src/lib/grants/types.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Where a team applies: FIRST's own grant system (credit on the FIRST invoice) vs. directly with a company/foundation.
+enum SourceChannel {
+  OFFICIAL_FIRST_PORTAL
+  EXTERNAL_SPONSOR
+}
+
+enum Frequency {
+  QUARTERLY
+  ANNUAL
+  ROLLING
+}
+
+enum FirstProgram {
+  FLL_EXPLORE
+  FLL_CHALLENGE
+  FTC
+  FRC
+}
+
+enum OrgType {
+  PUBLIC_CHARTER_SCHOOL
+  PRIVATE_SCHOOL
+  NONPROFIT_501C3
+  INDEPENDENT_COMMUNITY
+}
+
+enum TeamStage {
+  ROOKIE
+  SECOND_YEAR
+  VETERAN
+  SIBLING
+}
+
+enum FundingCategory {
+  FIRST_DASHBOARD_CREDIT
+  DIRECT_CASH
+  IN_KIND_HARDWARE
+  SOFTWARE_CAD
+}
+
+enum PublishStatus {
+  PUBLISHED
+  PENDING
+}
+
+model Grant {
+  id      String  @id @default(cuid())
+  /// Stable key for curated grants so prisma/seed.ts can upsert idempotently. NULL for community submissions.
+  seedKey String? @unique
+
+  title        String
+  organization String
+  description  String
+
+  sourceChannel SourceChannel
+
+  amountMin     Int?
+  amountMax     Int?
+  amountDisplay String
+
+  /// Date-only values (no time zone). Status is computed against the calendar date in America/New_York.
+  openDate  DateTime?  @db.Date
+  dueDate   DateTime?  @db.Date
+  frequency Frequency
+
+  /// True when the award is forfeited if the team pays its FIRST registration invoice before award notification.
+  doNotPayRegistrationFirst Boolean @default(false)
+  requiresNonprofit         Boolean @default(false)
+  rookieOnly                Boolean @default(false)
+  siblingTeamEligible       Boolean @default(false)
+
+  eligiblePrograms   FirstProgram[]
+  eligibleOrgTypes   OrgType[]
+  eligibleTeamStages TeamStage[]
+  /// "NATIONAL" or upper-case USPS codes (50 states + "DC").
+  eligibleStates     String[]
+  fundingCategories  FundingCategory[]
+
+  qualifications     String[]
+  /// Conditions the filter bar cannot verify (sponsor-site proximity, mentor affiliation, Title I, ...).
+  confirmationNeeded String[]
+  allowedUses        String[]
+
+  applicationUrl String
+  sourceUrl      String
+
+  publishStatus PublishStatus @default(PENDING)
+
+  /// Optional contact details from community submissions. Never returned by the public API.
+  submitterName  String?
+  submitterEmail String?
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  lastVerifiedAt DateTime?
+
+  @@index([publishStatus])
+}

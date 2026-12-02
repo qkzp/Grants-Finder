@@ -1,0 +1,31 @@
+/* shortlist */
+.sl-note { color: var(--c-text-3); font-size: 14px; }
+.sl-list { margin: 0; padding: 0; list-style: none; }
+.sl-item { overflow: hidden; }
+/* Padding lives on the inner row so the removal animation can collapse to zero height. */
+.sl-row { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-3) 3px; border-bottom: 1px solid var(--c-line); }
+.sl-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sl-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); color: var(--c-text-2); font-size: 15px; }
+.sl-left { color: var(--c-text); }
+.sl-left[data-urgency="urgent"] { color: var(--c-red); }
+.sl-left[data-urgency="soon"] { color: var(--c-amber); }
+.sl-open {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s-2) 0;
+  border: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 3px;
+}
+.sl-open:hover { color: var(--c-accent); text-decoration-color: currentColor; }
+.sl-meta { color: var(--c-text-3); font-size: 14px; }
+.sl-remove { flex: none; min-width: 44px; font-size: 14px; }
+.sl-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding-block: var(--s-4); }
+.sl-empty h3 { font-size: 18px; }
+.sl-empty p { color: var(--c-text-2); }
