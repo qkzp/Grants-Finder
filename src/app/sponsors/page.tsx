@@ -12,6 +12,9 @@ import { formatDate, STATUS_LABEL, STATUSES } from "@/lib/sponsors/labels";
 import { formatMoney } from "@/lib/sponsors/money";
 import { dashboard, getSettings, seasons } from "@/lib/sponsors/queries";
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default function Dashboard({ searchParams }: { searchParams: Promise<{ q?: string; season?: string }> }) {
   return (
     <Suspense fallback={<p className="muted">Loading…</p>}>

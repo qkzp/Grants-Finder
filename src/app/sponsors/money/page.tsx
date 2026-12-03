@@ -15,6 +15,9 @@ const SORTS = { due: "Next date", recent: "Recently changed", name: "Company nam
 /** The most listAwards returns. */
 const LIMIT = 500;
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default async function MoneyList({ searchParams }: { searchParams: Promise<Params> }) {
   const user = await requirePage();
   const p = await searchParams;

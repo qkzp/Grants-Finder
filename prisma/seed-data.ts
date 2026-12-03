@@ -5,6 +5,7 @@
 // Order: official FIRST-portal grants first, then external sponsors and state programs.
 import type { SeedGrant } from "../src/lib/grants/types";
 import { verifiedExpansionGrants } from "./verified-grants";
+import { verifiedBatch2Grants } from "./verified-grants-2";
 
 export const seedGrants: SeedGrant[] = [
   // ---------------------------------------------------------------------------
@@ -666,6 +667,7 @@ export const seedGrants: SeedGrant[] = [
     lastVerifiedAt: "2026-11-29",
   },
   ...verifiedExpansionGrants,
+  ...verifiedBatch2Grants,
   {
     seedKey: "pitsco-quarterly-team-grant",
     title: "Pitsco Team Grant",

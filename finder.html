@@ -31,7 +31,6 @@
   h1, h2, h3 { font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; line-height: 1.2; margin: 0; }
   h1 { font-size: 30px; letter-spacing: -0.01em; }
   h2 { font-size: 22px; }
-  h3 { font-size: 18px; }
   p { margin: 0; }
   a { color: var(--accent); }
   button, select, input, textarea { font: inherit; color: inherit; }
@@ -54,24 +53,28 @@
   main { padding: 24px 20px 64px; max-width: 920px; margin: 0 auto; }
   .panel[hidden] { display: none; }
   .intro { margin-top: 8px; color: var(--ink-2); max-width: 60ch; }
-  .note { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--amber); background: #fff8eb; color: var(--ink-2); font-size: 15px; }
 
-  /* Form controls */
+  /* Forms */
   .toolbar { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
   .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .field label { font-size: 14px; font-weight: 600; color: var(--ink-3); }
   .field input, .field select, .field textarea {
     min-height: 44px; padding: 8px 10px; border: 1px solid #8a8a8a; border-radius: var(--radius); background: var(--paper);
   }
+  .field textarea { min-height: 88px; }
   .field.search { flex: 1 1 260px; }
+  .field.wide { flex: 1 1 100%; }
   .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
   .check input { width: 20px; height: 20px; accent-color: var(--accent); }
-  .link { background: none; border: 0; padding: 10px 0; color: var(--accent); text-decoration: underline; min-height: 44px; }
 
   .btn { min-height: 44px; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--ink); background: var(--paper); font-weight: 600; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn:hover { background: #f2f2f2; }
   .btn.primary:hover { background: #2230ad; }
+
+  .add { margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 16px; }
+  .add summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); }
+  .add form { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
 
   /* Lists (no card grid) */
   .count { margin-top: 20px; font-weight: 700; padding-top: 12px; border-top: 1px solid var(--rule); }
@@ -81,24 +84,23 @@
   .item { border-bottom: 1px solid var(--rule); padding: 14px 0; }
   .item-main { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; justify-content: space-between; }
   .item-title { font-weight: 700; font-size: 17px; }
-  .item-title button { background: none; border: 0; padding: 0; text-align: left; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; min-height: 44px; display: inline; }
+  .item-title button { background: none; border: 0; padding: 0; text-align: left; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; min-height: 44px; }
   .item-meta { color: var(--ink-2); font-size: 15px; }
   .due { font-weight: 700; }
   .due.now { color: var(--red); }
   .due.soon { color: var(--amber); }
   .item-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .detail { margin-top: 10px; padding: 12px 14px; background: #fafafa; border-radius: var(--radius); }
-  .detail dl { margin: 0; }
   .detail dt { font-weight: 700; margin-top: 8px; }
   .detail dd { margin: 2px 0 0; color: var(--ink-2); }
   .warn { color: var(--red); font-weight: 700; }
   .verify { margin-top: 10px; padding: 10px 12px; background: #fff8eb; border-left: 4px solid var(--amber); }
   .verify strong { color: var(--amber); }
   .verify ul { margin: 6px 0 0; padding-left: 20px; }
+  .remove { background: none; border: 0; padding: 0; color: var(--red); text-decoration: underline; min-height: 44px; }
 
   .empty { padding: 20px 0; color: var(--ink-2); }
   .totals { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-  .totals div { min-width: 0; }
   .totals .label { font-size: 14px; color: var(--ink-3); font-weight: 600; }
   .totals .value { font-size: 22px; font-weight: 700; font-family: "Bricolage Grotesque", system-ui, sans-serif; }
 
@@ -107,15 +109,13 @@
   .status.committed { background: #e8f6ee; color: var(--green); }
   .status.declined { background: #f5f5f5; color: var(--ink-3); }
 
-  .live { position: absolute; left: -9999px; }
-
   @media (max-width: 639px) {
     h1 { font-size: 26px; }
     .tabs { width: 100%; }
     .tab { flex: 1 1 0; padding-inline: 8px; }
     .toolbar .field { flex: 1 1 100%; }
+    .add form .field { flex: 1 1 100%; }
     .btn { width: 100%; }
-    .btn.inline { width: auto; }
   }
 </style>
 </head>
@@ -134,12 +134,10 @@
 </header>
 
 <main id="main">
-  <div class="note">Example data only. This page is not connected to the database, so changes are not saved.</div>
-
   <!-- GRANTS -->
   <section id="panel-grants" class="panel" role="tabpanel" aria-labelledby="tab-grants">
     <h1>What can your team still apply for?</h1>
-    <p class="intro">Grants for FIRST teams, sorted by deadline. Open a grant to see who can apply and what to check first.</p>
+    <p class="intro">Grants sorted by deadline. Open a grant to see who can apply and what to check first. Add your own grants below. They are saved in this browser.</p>
 
     <form class="toolbar" onsubmit="return false" aria-label="Find grants">
       <div class="field">
@@ -159,12 +157,31 @@
 
     <p class="count" id="g-count" aria-live="polite"></p>
     <div id="g-list"></div>
+
+    <details class="add">
+      <summary>Add a grant</summary>
+      <form id="g-form">
+        <div class="field wide"><label for="gf-title">Grant name</label><input id="gf-title" required></div>
+        <div class="field"><label for="gf-org">Sponsor</label><input id="gf-org" required></div>
+        <div class="field"><label for="gf-program">Program</label><select id="gf-program"><option>FLL</option><option>FTC</option><option>FRC</option></select></div>
+        <div class="field"><label for="gf-type">Organization type</label><select id="gf-type"><option value="school">School</option><option value="nonprofit">501(c)(3) nonprofit</option><option value="community">Community group</option></select></div>
+        <div class="field"><label for="gf-amount">Amount</label><input id="gf-amount" placeholder="$500 or Varies"></div>
+        <div class="field"><label for="gf-due">Deadline</label><input id="gf-due" type="date" required></div>
+        <div class="field"><label for="gf-state">Location</label><input id="gf-state" placeholder="State or National"></div>
+        <label class="check"><input type="checkbox" id="gf-payfirst"> Do not pay FIRST registration yet</label>
+        <div class="field wide"><label for="gf-summary">About this grant</label><textarea id="gf-summary"></textarea></div>
+        <div class="field wide"><label for="gf-who">Who can apply</label><textarea id="gf-who"></textarea></div>
+        <div class="field wide"><label for="gf-verify">Verify before applying (one item per line)</label><textarea id="gf-verify"></textarea></div>
+        <div class="field wide"><label for="gf-url">Application link</label><input id="gf-url" type="url" placeholder="https://"></div>
+        <button class="btn primary" type="submit">Save grant</button>
+      </form>
+    </details>
   </section>
 
   <!-- SPONSORS -->
   <section id="panel-sponsors" class="panel" role="tabpanel" aria-labelledby="tab-sponsors" hidden>
     <h1>Sponsor tracker</h1>
-    <p class="intro">Who you have contacted, what they pledged and what has arrived. Each company has one owner so two people do not reach out twice.</p>
+    <p class="intro">Who you have contacted, what they pledged and what has arrived. Add your own companies below. They are saved in this browser.</p>
 
     <div class="totals" aria-label="Totals">
       <div><div class="label">Pledged</div><div class="value" id="s-pledged"></div></div>
@@ -185,26 +202,34 @@
 
     <div class="section-head"><h2>Companies</h2><span class="n" id="s-n"></span></div>
     <ul class="items" id="s-list"></ul>
+
+    <details class="add">
+      <summary>Add a company</summary>
+      <form id="s-form">
+        <div class="field"><label for="sf-name">Company</label><input id="sf-name" required></div>
+        <div class="field"><label for="sf-domain">Website domain</label><input id="sf-domain" placeholder="example.com"></div>
+        <div class="field"><label for="sf-contact">Contact person</label><input id="sf-contact"></div>
+        <div class="field"><label for="sf-status">Status</label><select id="sf-status"><option value="new">Not contacted</option><option value="contacted">Contacted</option><option value="committed">Committed</option><option value="declined">Declined</option></select></div>
+        <div class="field"><label for="sf-pledged">Pledged ($)</label><input id="sf-pledged" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="sf-received">Received ($)</label><input id="sf-received" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="sf-follow">Follow up on</label><input id="sf-follow" type="date"></div>
+        <div class="field wide"><label for="sf-note">Notes</label><textarea id="sf-note"></textarea></div>
+        <button class="btn primary" type="submit">Save company</button>
+      </form>
+    </details>
   </section>
 </main>
 
 <script>
-  // Example data. Replace with the app's database later.
-  const GRANTS = [
-    { id: 1, title: "Walmart Spark Good Local Grants", org: "Walmart", program: "FTC", type: "school", amount: "$250 to $5,000", due: "2026-11-30", payFirst: false, state: "National", summary: "Local grants for STEM programs that serve students in communities where Walmart operates.", who: "Public or charter schools, and nonprofits that serve the same area as a Walmart facility.", verify: ["Must share a service area with a Walmart, Sam's Club or distribution center", "The official page gives two Cycle 3 end dates (November 30 and December 31)"], url: "#" },
-    { id: 2, title: "John Deere FIRST Grant (2026-2027)", org: "John Deere", program: "FTC", type: "school", amount: "Varies", due: "2026-12-18", payFirst: true, state: "Home communities", summary: "Grants for FIRST teams in John Deere home communities.", who: "Teams in or near a John Deere home community, or with a Deere employee mentor.", verify: ["Check whether FTC closed on Sep 25 or is open until Dec 25"], url: "#" },
-    { id: 3, title: "Air & Space Forces Association Educator Grant", org: "Air & Space Forces Association", program: "FLL", type: "community", amount: "Up to $600", due: "2026-12-15", payFirst: false, state: "National", summary: "Support for educators running aerospace STEM activities.", who: "Educators and schools running FLL or similar STEM programs.", verify: [], url: "#" },
-    { id: 4, title: "Adams-Columbia Electric Cooperative STEM Grant", org: "Adams-Columbia Electric Cooperative", program: "FRC", type: "nonprofit", amount: "Up to $1,000", due: "2027-01-31", payFirst: false, state: "Indiana", summary: "Local STEM grants from a rural electric cooperative.", who: "K-12 schools, homeschool groups and organizations in the co-op service area.", verify: ["Confirm the service area before applying"], url: "#" }
-  ];
+  // Data is saved in this browser only (localStorage). Nothing is sent anywhere.
+  const load = key => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } };
+  const save = (key, list) => localStorage.setItem(key, JSON.stringify(list));
+  let GRANTS = load("finder-grants");
+  let SPONSORS = load("finder-sponsors");
 
-  const SPONSORS = [
-    { id: 1, name: "Acme Robotics", domain: "acme.example", contact: "Jordan Lee", status: "contacted", pledged: 2500, received: 0, follow: "2026-12-10", note: "Asked about a parts donation. Follow up after the holidays." },
-    { id: 2, name: "Bright Fabrication", domain: "bright.example", contact: "Sam Patel", status: "committed", pledged: 1000, received: 400, follow: "2026-12-20", note: "Half sent. Balance due at kickoff." },
-    { id: 3, name: "Crest Logistics", domain: "crest.example", contact: "Riley Chen", status: "new", pledged: 0, received: 0, follow: "", note: "" },
-    { id: 4, name: "Delta Credit Union", domain: "delta.example", contact: "Alex Morgan", status: "declined", pledged: 0, received: 0, follow: "", note: "Not this season." }
-  ];
-
-  const money = n => "$" + n.toLocaleString("en-US");
+  const money = n => "$" + Number(n || 0).toLocaleString("en-US");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nextId = list => list.reduce((m, x) => Math.max(m, x.id), 0) + 1;
 
   // Tabs: arrow keys move between them, as the WAI-ARIA tab pattern expects.
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -227,8 +252,9 @@
 
   // Grants
   function dueText(iso) {
-    const days = Math.round((new Date(iso + "T00:00:00") - new Date("2026-12-03T00:00:00")) / 86400000);
-    const cls = days <= 7 ? "now" : days <= 30 ? "soon" : "";
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(iso + "T00:00:00") - today) / 86400000);
+    const cls = days < 0 ? "" : days <= 7 ? "now" : days <= 30 ? "soon" : "";
     const label = days < 0 ? "Closed" : days === 0 ? "Due today" : days === 1 ? "Due tomorrow" : "Due in " + days + " days";
     return { cls, label, date: new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) };
   }
@@ -245,37 +271,64 @@
     ).sort((a, b) => a.due.localeCompare(b.due));
     document.getElementById("g-count").textContent = rows.length + (rows.length === 1 ? " grant matches" : " grants match");
     const list = document.getElementById("g-list");
-    if (!rows.length) { list.innerHTML = '<p class="empty">No grants match these filters. Try clearing the search.</p>'; return; }
+    if (!GRANTS.length) { list.innerHTML = '<p class="empty">No grants yet. Use "Add a grant" below.</p>'; return; }
+    if (!rows.length) { list.innerHTML = '<p class="empty">No grants match these filters.</p>'; return; }
     list.innerHTML = '<ul class="items">' + rows.map(g => {
       const d = dueText(g.due);
+      const verify = (g.verify || []).filter(Boolean);
       return `<li class="item">
         <div class="item-main">
-          <div class="item-title"><button type="button" aria-expanded="false" aria-controls="g-d-${g.id}" data-open="${g.id}">${g.title}</button></div>
+          <div class="item-title"><button type="button" aria-expanded="false" aria-controls="g-d-${g.id}" data-open="${g.id}">${esc(g.title)}</button></div>
           <div class="due ${d.cls}">${d.label} <span class="item-meta">· ${d.date}</span></div>
         </div>
-        <div class="item-meta">${g.org} · ${g.amount}${g.payFirst ? ' · <span class="warn">Do not pay FIRST registration yet</span>' : ""}</div>
+        <div class="item-meta">${esc(g.org)} · ${esc(g.amount)}${g.payFirst ? ' · <span class="warn">Do not pay FIRST registration yet</span>' : ""}</div>
         <div class="detail" id="g-d-${g.id}" hidden>
-          <p>${g.summary}</p>
+          ${g.summary ? `<p>${esc(g.summary)}</p>` : ""}
           <dl>
-            <dt>Who can apply</dt><dd>${g.who}</dd>
-            <dt>Location</dt><dd>${g.state}</dd>
+            ${g.who ? `<dt>Who can apply</dt><dd>${esc(g.who)}</dd>` : ""}
+            ${g.state ? `<dt>Location</dt><dd>${esc(g.state)}</dd>` : ""}
           </dl>
-          ${g.verify.length ? `<div class="verify"><strong>Verify before applying</strong><ul>${g.verify.map(v => "<li>" + v + "</li>").join("")}</ul></div>` : ""}
-          <div class="item-actions"><a href="${g.url}" target="_blank" rel="noopener noreferrer">Apply on sponsor's site (opens in a new tab)</a></div>
+          ${verify.length ? `<div class="verify"><strong>Verify before applying</strong><ul>${verify.map(v => "<li>" + esc(v) + "</li>").join("")}</ul></div>` : ""}
+          <div class="item-actions">
+            ${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Apply on sponsor's site (opens in a new tab)</a>` : ""}
+            <button type="button" class="remove" data-remove-grant="${g.id}">Remove this grant</button>
+          </div>
         </div>
       </li>`;
     }).join("") + "</ul>";
   }
   ["g-program", "g-org", "g-q", "g-payfirst"].forEach(id => document.getElementById(id).addEventListener("input", renderGrants));
   document.getElementById("g-list").addEventListener("click", e => {
+    const rm = e.target.closest("[data-remove-grant]");
+    if (rm) {
+      if (!confirm("Remove this grant?")) return;
+      GRANTS = GRANTS.filter(g => g.id !== Number(rm.dataset.removeGrant));
+      save("finder-grants", GRANTS); renderGrants(); return;
+    }
     const b = e.target.closest("[data-open]");
     if (!b) return;
     const d = document.getElementById("g-d-" + b.dataset.open);
     d.hidden = !d.hidden;
     b.setAttribute("aria-expanded", !d.hidden);
   });
+  document.getElementById("g-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const amount = v("gf-amount");
+    GRANTS.push({
+      id: nextId(GRANTS), title: v("gf-title"), org: v("gf-org"), program: v("gf-program"), type: v("gf-type"),
+      amount: amount || "Not stated", due: v("gf-due"), state: v("gf-state"),
+      payFirst: document.getElementById("gf-payfirst").checked,
+      summary: v("gf-summary"), who: v("gf-who"),
+      verify: v("gf-verify").split("\n").map(s => s.trim()).filter(Boolean), url: v("gf-url")
+    });
+    save("finder-grants", GRANTS);
+    e.target.reset();
+    renderGrants();
+  });
 
   // Sponsors
+  const STATUS_LABEL = { new: "Not contacted", contacted: "Contacted", committed: "Committed", declined: "Declined" };
   function renderSponsors() {
     const q = document.getElementById("s-q").value.trim().toLowerCase();
     const st = document.getElementById("s-status").value;
@@ -283,26 +336,46 @@
       (!st || s.status === st) &&
       (!q || (s.name + " " + s.contact + " " + s.domain).toLowerCase().includes(q))
     );
-    document.getElementById("s-pledged").textContent = money(SPONSORS.reduce((a, s) => a + s.pledged, 0));
-    document.getElementById("s-received").textContent = money(SPONSORS.reduce((a, s) => a + s.received, 0));
+    document.getElementById("s-pledged").textContent = money(SPONSORS.reduce((a, s) => a + Number(s.pledged || 0), 0));
+    document.getElementById("s-received").textContent = money(SPONSORS.reduce((a, s) => a + Number(s.received || 0), 0));
     document.getElementById("s-count").textContent = String(SPONSORS.length);
     document.getElementById("s-n").textContent = rows.length + " shown";
     const list = document.getElementById("s-list");
+    if (!SPONSORS.length) { list.innerHTML = '<li class="empty">No companies yet. Use "Add a company" below.</li>'; return; }
     if (!rows.length) { list.innerHTML = '<li class="empty">No companies match these filters.</li>'; return; }
-    list.innerHTML = rows.map(s => {
-      const label = { new: "Not contacted", contacted: "Contacted", committed: "Committed", declined: "Declined" }[s.status];
-      return `<li class="item">
+    list.innerHTML = rows.map(s => `<li class="item">
         <div class="item-main">
-          <div class="item-title">${s.name}</div>
-          <span class="status ${s.status}">${label}</span>
+          <div class="item-title">${esc(s.name)}</div>
+          <span class="status ${esc(s.status)}">${STATUS_LABEL[s.status] || ""}</span>
         </div>
-        <div class="item-meta">${s.contact} · ${s.domain}</div>
+        <div class="item-meta">${esc(s.contact)}${s.domain ? " · " + esc(s.domain) : ""}</div>
         <div class="item-meta">Pledged ${money(s.pledged)} · Received ${money(s.received)}${s.follow ? " · Follow up " + new Date(s.follow + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}</div>
-        ${s.note ? `<div class="item-meta">${s.note}</div>` : ""}
-      </li>`;
-    }).join("");
+        ${s.note ? `<div class="item-meta">${esc(s.note)}</div>` : ""}
+        <div class="item-actions"><button type="button" class="remove" data-remove-sponsor="${s.id}">Remove this company</button></div>
+      </li>`).join("");
   }
   ["s-q", "s-status"].forEach(id => document.getElementById(id).addEventListener("input", renderSponsors));
+  document.getElementById("s-list").addEventListener("click", e => {
+    const rm = e.target.closest("[data-remove-sponsor]");
+    if (!rm) return;
+    if (!confirm("Remove this company?")) return;
+    SPONSORS = SPONSORS.filter(s => s.id !== Number(rm.dataset.removeSponsor));
+    save("finder-sponsors", SPONSORS); renderSponsors();
+  });
+  document.getElementById("s-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    SPONSORS.push({
+      id: nextId(SPONSORS), name: v("sf-name"), domain: v("sf-domain"), contact: v("sf-contact"),
+      status: v("sf-status"), pledged: Number(v("sf-pledged")) || 0, received: Number(v("sf-received")) || 0,
+      follow: v("sf-follow"), note: v("sf-note")
+    });
+    save("finder-sponsors", SPONSORS);
+    e.target.reset();
+    document.getElementById("sf-pledged").value = "0";
+    document.getElementById("sf-received").value = "0";
+    renderSponsors();
+  });
 
   renderGrants();
   renderSponsors();

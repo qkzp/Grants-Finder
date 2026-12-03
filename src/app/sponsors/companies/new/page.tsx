@@ -1,13 +1,16 @@
+import { Suspense } from "react";
 import { addOrganization } from "@/app/sponsors/actions";
 import { ActionForm } from "@/components/sponsors/action-form";
 import { requirePage } from "@/lib/session";
 
-export default async function NewCompany({ searchParams }: { searchParams: Promise<{ name?: string }> }) {
+export default function NewCompany({ searchParams }: { searchParams: Promise<{ name?: string }> }) {
   return (
     <>
       <h1>Add a company</h1>
       <p className="muted">It is checked against everything already on the list before it is saved.</p>
-      <NewCompanyForm searchParams={searchParams} />
+      <Suspense fallback={<p className="muted">Loading…</p>}>
+        <NewCompanyForm searchParams={searchParams} />
+      </Suspense>
     </>
   );
 }

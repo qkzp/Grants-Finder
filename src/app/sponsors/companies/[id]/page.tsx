@@ -27,6 +27,9 @@ function ContactFields({ c }: { c?: { name: string; email: string | null; phone:
   );
 }
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default function Company({ params }: { params: Promise<{ id: string }> }) {
   return (
     <Suspense fallback={<p className="muted">Loading…</p>}>

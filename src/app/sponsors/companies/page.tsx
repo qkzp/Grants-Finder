@@ -8,6 +8,9 @@ import { listOrganizations, PAGE_SIZE } from "@/lib/sponsors/queries";
 
 type Params = { q?: string; status?: string; owner?: string; page?: string };
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default function Companies({ searchParams }: { searchParams: Promise<Params> }) {
   return (
     <Suspense fallback={<p className="muted">Loading…</p>}>

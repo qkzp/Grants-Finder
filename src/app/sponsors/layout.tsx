@@ -29,6 +29,9 @@ async function Chrome() {
   );
 }
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default function SponsorsLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.tracker}>

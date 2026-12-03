@@ -2,6 +2,9 @@ import { ImportWizard } from "@/components/sponsors/import-wizard";
 import ui from "@/components/sponsors/settings-ui.module.css";
 import { requirePage } from "@/lib/session";
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default async function Import() {
   await requirePage("admin");
   return (

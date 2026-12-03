@@ -14,6 +14,9 @@ import { addPaymentAction, removeAward, removePayment, saveAward } from "../acti
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Renders per request: reads the signed-in session or URL data, so it must not be prerendered.
+export const instant = false;
+
 export default async function MoneyDetail({ params }: { params: Promise<{ id: string }> }) {
   const user = await requirePage();
   const { id } = await params;
