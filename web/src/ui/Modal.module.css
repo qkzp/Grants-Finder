@@ -1,0 +1,11 @@
+.overlay { position: fixed; inset: 0; background: rgb(21 22 26 / 0.45); }
+.content {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(640px, 100%);
+  overflow-y: auto;
+  padding: 0 20px 40px;
+  background: var(--c-bg);
+  overflow-wrap: anywhere;
+}
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

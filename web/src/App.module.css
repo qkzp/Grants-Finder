@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--c-line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--c-text);
+  text-decoration: none;
+  font: 700 1.15rem "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+.brand svg { color: var(--c-accent); }
+.nav { display: flex; gap: 4px; margin-right: auto; }
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r);
+  color: var(--c-text-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nav a[aria-current="page"] { background: var(--c-accent-soft); color: var(--c-accent); }
+.main { max-width: 1040px; margin: 0 auto; padding: 0 16px 72px; }

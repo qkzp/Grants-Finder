@@ -13,7 +13,7 @@ export const seedGrants: SeedGrant[] = [
   // ---------------------------------------------------------------------------
   {
     seedKey: "ftc-sibling-grant",
-    title: "FIRST Tech Challenge Sibling Grant (2026â€“2027)",
+    title: "FIRST Tech Challenge Sibling Grant (2026–2027)",
     organization: "FIRST",
     description:
       "Covers 50% of the first-year FIRST Tech Challenge registration fee for a new rookie team started by an organization that already has an FRC or FTC team. Only organizations in the listed states are eligible, and funding is limited. Teams must work with their regional Business Development Manager to confirm eligibility and funding before applying.",
@@ -82,7 +82,7 @@ export const seedGrants: SeedGrant[] = [
   },
   {
     seedKey: "john-deere-first-grant",
-    title: "John Deere FIRST Grant (2026â€“2027)",
+    title: "John Deere FIRST Grant (2026–2027)",
     organization: "John Deere",
     description:
       "Upfront funding toward registration, robot kits and field set-up kits, based on demonstrated need. Teams must be in a John Deere home community or have a committed in-person John Deere employee mentor or coach. Per John Deere's application page, the FLL Explore window runs to Dec 18, 2026; FLL Challenge (closed Sep 25, 2026) and FRC (closed Nov 6, 2026) have closed, and the page also shows FTC as closed on Sep 25, 2026 even though FIRST's grant listing still shows FTC open to Dec 25, 2026.",
@@ -115,8 +115,8 @@ export const seedGrants: SeedGrant[] = [
     confirmationNeeded: [
       "Located in a John Deere home community, or have a John Deere employee mentor or coach",
       "FTC deadline conflict: John Deere's page says the FTC window closed Sep 25, 2026, but FIRST's grant listing shows FTC open until Dec 25, 2026. Confirm before relying on it",
-      "Sponsor's 2026â€“2027 page does not state eligible organization types; the 2025â€“2026 version required a school, a U.S. 501(c)(3) or a registered charity",
-      "FLL Challenge and FRC 2026â€“2027 windows are closed; next-cycle dates not announced",
+      "Sponsor's 2026–2027 page does not state eligible organization types; the 2025–2026 version required a school, a U.S. 501(c)(3) or a registered charity",
+      "FLL Challenge and FRC 2026–2027 windows are closed; next-cycle dates not announced",
     ],
     allowedUses: [
       "Season registration fee",
@@ -134,7 +134,7 @@ export const seedGrants: SeedGrant[] = [
     title: "Boeing Team Grant",
     organization: "Boeing",
     description:
-      "Grant for registered FIRST teams that have a Boeing employee or retiree mentor, open to FLL Explore, FLL Challenge, FTC and FRC. The 2026â€“2027 cycle ran Aug 24 to Oct 16, 2026 and has closed; the next cycle has not been announced. In prior cycles, awards posted as credit to the team's FIRST account.",
+      "Grant for registered FIRST teams that have a Boeing employee or retiree mentor, open to FLL Explore, FLL Challenge, FTC and FRC. The 2026–2027 cycle ran Aug 24 to Oct 16, 2026 and has closed; the next cycle has not been announced. In prior cycles, awards posted as credit to the team's FIRST account.",
     sourceChannel: "OFFICIAL_FIRST_PORTAL",
     amountMin: null,
     amountMax: null,
@@ -162,7 +162,7 @@ export const seedGrants: SeedGrant[] = [
     ],
     confirmationNeeded: [
       "Must have a Boeing employee or retiree mentor",
-      "The 2026â€“2027 cycle closed Oct 16, 2026; watch FIRST's team grant page for the next cycle",
+      "The 2026–2027 cycle closed Oct 16, 2026; watch FIRST's team grant page for the next cycle",
       "Award amounts are not published on FIRST's listing",
     ],
     allowedUses: ["Season registration fee", "FIRST Storefront products"],
@@ -176,7 +176,7 @@ export const seedGrants: SeedGrant[] = [
     title: "BAE Systems FIRST Team Grant",
     organization: "BAE Systems",
     description:
-      "Team grant for FLL, FTC and FRC teams near BAE Systems sites or with a BAE connection, with a STEM-diversity priority for Title I and high-need teams. The 2026â€“2027 windows closed on Jul 8, 2026 (FLL and FTC) and Sep 13, 2026 (FRC); the next cycle has not been announced. BAE's own page currently shows all three programs as closed.",
+      "Team grant for FLL, FTC and FRC teams near BAE Systems sites or with a BAE connection, with a STEM-diversity priority for Title I and high-need teams. The 2026–2027 windows closed on Jul 8, 2026 (FLL and FTC) and Sep 13, 2026 (FRC); the next cycle has not been announced. BAE's own page currently shows all three programs as closed.",
     sourceChannel: "OFFICIAL_FIRST_PORTAL",
     amountMin: null,
     amountMax: null,
@@ -213,14 +213,14 @@ export const seedGrants: SeedGrant[] = [
   },
   {
     seedKey: "arconic-foundation-grant",
-    title: "Arconic Foundation FIRST Grant (2026â€“2027)",
+    title: "Arconic Foundation FIRST Grant (2026–2027)",
     organization: "Arconic Foundation",
     description:
-      "County-restricted grants for FLL, FTC and FRC teams near Arconic facilities in AR, GA, IL, IN, IA, NY, PA and TN. The 2026â€“2027 cycle ran Sep 15 to Oct 31, 2026 and has closed; the next cycle has not been announced. The 2025â€“2026 awards were $500 (FLL Explore), $750 (FLL Challenge), $750 (FTC) and $1,500 (FRC); 2026â€“2027 amounts were not published.",
+      "County-restricted grants for FLL, FTC and FRC teams near Arconic facilities in AR, GA, IL, IN, IA, NY, PA and TN. The 2026–2027 cycle ran Sep 15 to Oct 31, 2026 and has closed; the next cycle has not been announced. The 2025–2026 awards were $500 (FLL Explore), $750 (FLL Challenge), $750 (FTC) and $1,500 (FRC); 2026–2027 amounts were not published.",
     sourceChannel: "OFFICIAL_FIRST_PORTAL",
     amountMin: 500,
     amountMax: 1500,
-    amountDisplay: "$500 â€“ $1,500 by program (2025â€“26 amounts; 2026â€“27 not published)",
+    amountDisplay: "$500 – $1,500 by program (2025–26 amounts; 2026–27 not published)",
     openDate: null,
     dueDate: null,
     frequency: "ANNUAL",
@@ -238,14 +238,14 @@ export const seedGrants: SeedGrant[] = [
     fundingCategories: ["FIRST_DASHBOARD_CREDIT"],
     qualifications: [
       "Team must be located in a listed county (AR: Benton, Madison, Washington; GA: DeKalb, Gwinnett; IL: Henry, Knox, Mercer, Rock Island; IA: Clinton, Muscatine, Scott; NY: Franklin, Jefferson, St. Lawrence; TN: Blount, Knox, Loudon, Monroe, Sevier; PA: Allegheny, Berks, Butler, Columbia, Dauphin, Lancaster, Lebanon, Montour, Westmoreland, York)",
-      "Team must be registered with FIRST, have a team number and compete in the 2026â€“2027 season",
+      "Team must be registered with FIRST, have a team number and compete in the 2026–2027 season",
       "One application per team; a submission does not guarantee funding",
       "Do not pay your FIRST registration invoice until award notification",
     ],
     confirmationNeeded: [
       "Team must be in an eligible Arconic county (see qualifications); Indiana grants are distributed directly by FIRST Indiana",
-      "In 2025â€“2026, IL and IA direct applications were FRC-only and PA was FLL and FRC only (FTC teams contacted their Program Delivery Partner); confirm the 2026â€“2027 rules",
-      "2026â€“2027 award amounts were not published",
+      "In 2025–2026, IL and IA direct applications were FRC-only and PA was FLL and FRC only (FTC teams contacted their Program Delivery Partner); confirm the 2026–2027 rules",
+      "2026–2027 award amounts were not published",
     ],
     allowedUses: ["Season registration fee", "FIRST Storefront products"],
     applicationUrl:
@@ -300,7 +300,7 @@ export const seedGrants: SeedGrant[] = [
     title: "FIRST Tech Challenge Hardship Grant",
     organization: "FIRST Tech Challenge",
     description:
-      "Need-based, one-time grant for FTC season registration and FTC Storefront products, awarded when a regional Program Delivery Partner nominates a team (teams cannot apply directly). FIRST's 2025â€“2026 listing ran Jul 30 to Sep 30, 2025, and a regional partner reports the 2026â€“2027 North America round at $350 per team as closed with all funds issued. FIRST's grant page does not list a 2026â€“2027 hardship grant, and no next round has been announced.",
+      "Need-based, one-time grant for FTC season registration and FTC Storefront products, awarded when a regional Program Delivery Partner nominates a team (teams cannot apply directly). FIRST's 2025–2026 listing ran Jul 30 to Sep 30, 2025, and a regional partner reports the 2026–2027 North America round at $350 per team as closed with all funds issued. FIRST's grant page does not list a 2026–2027 hardship grant, and no next round has been announced.",
     sourceChannel: "OFFICIAL_FIRST_PORTAL",
     amountMin: null,
     amountMax: 350,
@@ -329,7 +329,7 @@ export const seedGrants: SeedGrant[] = [
     confirmationNeeded: [
       "Demonstrated financial need; your Program Delivery Partner may ask you to describe it",
       "The $350 figure comes from a regional partner's page, not FIRST's grant listing; another regional post lists a different range. Confirm the amount with your Program Delivery Partner",
-      "Ask your Program Delivery Partner whether any 2026â€“2027 funds remain",
+      "Ask your Program Delivery Partner whether any 2026–2027 funds remain",
     ],
     allowedUses: ["FTC season registration fee", "FIRST Tech Challenge Storefront products"],
     applicationUrl: "https://www.firstinspires.org/find-local-support",
@@ -338,10 +338,10 @@ export const seedGrants: SeedGrant[] = [
   },
   {
     seedKey: "dow-first-grant",
-    title: "Dow FIRST Grant (2026â€“2027)",
+    title: "Dow FIRST Grant (2026–2027)",
     organization: "Dow",
     description:
-      "Grant for FIRST teams that have a Dow employee mentor or are based in Dow communities near Dow sites and offices (U.S. and Canada). The 2026â€“2027 window ran May 26 to Jun 30, 2026 and has closed; the next cycle has not been announced. FIRST lists separate applications for FLL/FTC and FRC.",
+      "Grant for FIRST teams that have a Dow employee mentor or are based in Dow communities near Dow sites and offices (U.S. and Canada). The 2026–2027 window ran May 26 to Jun 30, 2026 and has closed; the next cycle has not been announced. FIRST lists separate applications for FLL/FTC and FRC.",
     sourceChannel: "OFFICIAL_FIRST_PORTAL",
     amountMin: null,
     amountMax: null,
@@ -367,9 +367,9 @@ export const seedGrants: SeedGrant[] = [
       "Do not pay your FIRST registration invoice until award notification",
     ],
     confirmationNeeded: [
-      "Located in a Dow community (see FIRST's 2026â€“2027 Dow grant locations PDF) or have a Dow employee mentor",
+      "Located in a Dow community (see FIRST's 2026–2027 Dow grant locations PDF) or have a Dow employee mentor",
       "FIRST's listing says 'FLL' without naming Explore or Challenge; confirm which FLL programs qualify",
-      "FIRST's 2026â€“2027 domestic Dow listing does not state the registration-payment rule; the 2025â€“2026 Dow international listing said to get the grant before paying",
+      "FIRST's 2026–2027 domestic Dow listing does not state the registration-payment rule; the 2025–2026 Dow international listing said to get the grant before paying",
     ],
     allowedUses: ["Season registration fee", "FIRST Storefront products"],
     applicationUrl:
@@ -379,10 +379,10 @@ export const seedGrants: SeedGrant[] = [
   },
   {
     seedKey: "boston-scientific-frc-grant",
-    title: "Boston Scientific FRC Grant (2026â€“2027)",
+    title: "Boston Scientific FRC Grant (2026–2027)",
     organization: "Boston Scientific",
     description:
-      "Grant to make FRC more affordable for students at economically disadvantaged schools and communities, for teams within 60 miles of a Boston Scientific site in California, Indiana, Massachusetts or Minnesota. The 2026â€“2027 window ran Jul 28 to Sep 30, 2026 and has closed; the next cycle has not been announced.",
+      "Grant to make FRC more affordable for students at economically disadvantaged schools and communities, for teams within 60 miles of a Boston Scientific site in California, Indiana, Massachusetts or Minnesota. The 2026–2027 window ran Jul 28 to Sep 30, 2026 and has closed; the next cycle has not been announced.",
     sourceChannel: "OFFICIAL_FIRST_PORTAL",
     amountMin: null,
     amountMax: null,
@@ -426,7 +426,7 @@ export const seedGrants: SeedGrant[] = [
     title: "Digital Citizen Fund Rookie Team Grant",
     organization: "Digital Citizen Fund",
     description:
-      "Supports U.S.-based rookie FRC teams whose members are all or mostly female, with up to five $5,000 grants across the 2025â€“2026 and 2026â€“2027 seasons. The 2026â€“2027 application closed on Jun 1, 2026, and no further round has been announced. A separate application is required for each team, and applying does not guarantee an award.",
+      "Supports U.S.-based rookie FRC teams whose members are all or mostly female, with up to five $5,000 grants across the 2025–2026 and 2026–2027 seasons. The 2026–2027 application closed on Jun 1, 2026, and no further round has been announced. A separate application is required for each team, and applying does not guarantee an award.",
     sourceChannel: "EXTERNAL_SPONSOR",
     amountMin: null,
     amountMax: 5000,
@@ -453,7 +453,7 @@ export const seedGrants: SeedGrant[] = [
     ],
     confirmationNeeded: [
       "Majority-female or all-female team membership",
-      "Only up to five grants were planned across 2025â€“2026 and 2026â€“2027, so a new round is not guaranteed",
+      "Only up to five grants were planned across 2025–2026 and 2026–2027, so a new round is not guaranteed",
       "How the money is delivered (check vs. FIRST credit) is not stated on FIRST's listing",
     ],
     allowedUses: ["FRC participation costs (registration and related team costs)"],
@@ -466,7 +466,7 @@ export const seedGrants: SeedGrant[] = [
     title: "Gene Haas Foundation FIRST Robotics Grant",
     organization: "Gene Haas Foundation",
     description:
-      "Grants for FRC and FTC teams that design and build with CNC machining and other manufacturing processes, for students in grade 8 through college. Applications open each May 1 for the coming season; for 2026â€“2027 the Foundation prioritizes past awardees, and new applicants and rookie teams will not be awarded. Funding closes when the annual budget is exhausted, and applications received after Sep 1 are funded the following January.",
+      "Grants for FRC and FTC teams that design and build with CNC machining and other manufacturing processes, for students in grade 8 through college. Applications open each May 1 for the coming season; for 2026–2027 the Foundation prioritizes past awardees, and new applicants and rookie teams will not be awarded. Funding closes when the annual budget is exhausted, and applications received after Sep 1 are funded the following January.",
     sourceChannel: "EXTERNAL_SPONSOR",
     amountMin: null,
     amountMax: 3000,
@@ -485,14 +485,14 @@ export const seedGrants: SeedGrant[] = [
       "Public school, private school with 501(c)(3) status, or competition team with 501(c)(3) status",
       "Students in grade 8 through college; FIRST LEGO League teams cannot be sponsored individually",
       "Team must use CNC or other manufacturing processes to design and build its robot",
-      "For 2026â€“2027, priority goes to past Foundation awardees; new applicants, rookie teams and teams outside the U.S. and Canada will not be awarded",
+      "For 2026–2027, priority goes to past Foundation awardees; new applicants, rookie teams and teams outside the U.S. and Canada will not be awarded",
       "Each team submits its own application; the Foundation sets the amount, so do not request a specific figure",
     ],
     confirmationNeeded: [
       "Uses CNC machining or similar manufacturing in the build process",
-      "Past Gene Haas Foundation awardee (required for priority in 2026â€“2027)",
+      "Past Gene Haas Foundation awardee (required for priority in 2026–2027)",
       "Private schools and community teams must hold 501(c)(3) status; independent community teams without it are not eligible",
-      "Award amounts are set by the Foundation; $3,000 (FRC) comes from FIRST in Michigan's 2026â€“2027 listing and $2,000 (FTC) from a 2025 regional FIRST notice",
+      "Award amounts are set by the Foundation; $3,000 (FRC) comes from FIRST in Michigan's 2026–2027 listing and $2,000 (FTC) from a 2025 regional FIRST notice",
       "Funds cannot be used for products Haas Automation makes or Haas Factory Outlets sell",
     ],
     allowedUses: ["Team expenses supporting CNC/manufacturing-based robot builds", "CNC tooling and materials"],
@@ -505,7 +505,7 @@ export const seedGrants: SeedGrant[] = [
     title: "REV Robotics #TeamREV Sponsorship",
     organization: "REV Robotics",
     description:
-      "REV selects FTC and FRC teams each season as #TeamREV Brand Ambassadors, based on the team's story, mission and community impact, with REV store credit as the award. The 2026â€“2027 selection has already taken place (FTC awardees are posted and FRC awardees were still to be announced), and no 2027â€“2028 application window has been published. Every applicant has received a $25 REV website discount in past cycles.",
+      "REV selects FTC and FRC teams each season as #TeamREV Brand Ambassadors, based on the team's story, mission and community impact, with REV store credit as the award. The 2026–2027 selection has already taken place (FTC awardees are posted and FRC awardees were still to be announced), and no 2027–2028 application window has been published. Every applicant has received a $25 REV website discount in past cycles.",
     sourceChannel: "EXTERNAL_SPONSOR",
     amountMin: null,
     amountMax: null,
@@ -633,7 +633,7 @@ export const seedGrants: SeedGrant[] = [
     sourceChannel: "EXTERNAL_SPONSOR",
     amountMin: null,
     amountMax: 1000,
-    amountDisplay: "Up to $1,000 (FRC) / up to ~$325â€“$350 (FTC)",
+    amountDisplay: "Up to $1,000 (FRC) / up to ~$325–$350 (FTC)",
     openDate: "2026-08-15",
     dueDate: "2027-02-01",
     frequency: "ANNUAL",
@@ -658,7 +658,7 @@ export const seedGrants: SeedGrant[] = [
     confirmationNeeded: [
       "Michigan team",
       "Competitive award: locale, free/reduced lunch percentage, number of students served, FIRST history and Toyota affiliation are weighed",
-      "FTC maximum is shown as $325 on one FIRST in Michigan page and $350 on another; confirm the 2026â€“2027 amounts",
+      "FTC maximum is shown as $325 on one FIRST in Michigan page and $350 on another; confirm the 2026–2027 amounts",
     ],
     allowedUses: ["Team operating costs", "Season registration fee", "Parts and supplies"],
     applicationUrl:

@@ -1,0 +1,155 @@
+rules_version = '2';
+
+// These rules are the only access control: the app has no server. Limits mirror
+// src/sponsors/schemas.ts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function approved() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && me().status == 'approved';
+    }
+    function admin() { return approved() && me().role == 'admin'; }
+
+    function str(v, max) { return v is string && v.size() <= max; }
+    function day(v) { return v is string && (v == '' || v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')); }
+    function webUrl(v) { return v is string && v.size() <= 500 && v.matches('^https?://.+'); }
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // ---- Members ------------------------------------------------------------
+    // Anyone signing in may ask to join. Only an admin approves. The first admin is set by
+    // hand in the Firebase console (see README).
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || approved());
+      allow list: if approved();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'status', 'createdAt'])
+        && request.resource.data.role == 'member'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.email == request.auth.token.email
+        && str(request.resource.data.name, 100)
+        && request.resource.data.createdAt == request.time;
+      // An admin cannot change their own record, so the last admin cannot lock everyone out.
+      allow update: if admin() && request.auth.uid != uid
+        && changedOnly(['role', 'status'])
+        && request.resource.data.role in ['admin', 'member']
+        && request.resource.data.status in ['pending', 'approved', 'disabled'];
+    }
+
+    // ---- Companies -----------------------------------------------------------
+    function validCompany(d) {
+      return d.keys().hasOnly(['name', 'website', 'contactName', 'contactEmail', 'contactPhone',
+          'notes', 'status', 'followUpOn', 'claimedBy', 'claimedByName', 'createdBy', 'createdAt',
+          'updatedBy', 'updatedAt'])
+        && str(d.name, 200) && d.name.size() > 0
+        && str(d.website, 500)
+        && str(d.contactName, 200)
+        && str(d.contactEmail, 200)
+        && str(d.contactPhone, 60)
+        && str(d.notes, 4000)
+        && d.status in ['planned', 'contacted', 'replied', 'declined', 'sponsored']
+        && day(d.followUpOn)
+        && str(d.claimedBy, 128)
+        && str(d.claimedByName, 100)
+        && d.updatedBy == request.auth.uid
+        && d.updatedAt == request.time;
+    }
+    // A member can claim a free company or release their own claim. An admin can do either.
+    function claimChangeOk() {
+      return request.resource.data.claimedBy == resource.data.claimedBy
+        ? request.resource.data.claimedByName == resource.data.claimedByName
+        : (admin()
+          || (resource.data.claimedBy == '' && request.resource.data.claimedBy == request.auth.uid)
+          || (resource.data.claimedBy == request.auth.uid && request.resource.data.claimedBy == ''));
+    }
+
+    match /companies/{companyId} {
+      allow read: if approved();
+      allow create: if approved() && validCompany(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.claimedBy in ['', request.auth.uid];
+      allow update: if approved() && validCompany(request.resource.data) && claimChangeOk()
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if admin();
+
+      // The contact history is append-only.
+      match /outreach/{entryId} {
+        allow read: if approved();
+        allow create: if approved()
+          && request.resource.data.keys().hasOnly(['occurredOn', 'channel', 'status', 'note',
+              'recordedBy', 'recordedByName', 'createdAt'])
+          && day(request.resource.data.occurredOn) && request.resource.data.occurredOn != ''
+          && request.resource.data.channel in ['email', 'phone', 'in_person', 'web_form', 'other']
+          && request.resource.data.status in ['planned', 'contacted', 'replied', 'declined', 'sponsored']
+          && str(request.resource.data.note, 20000)
+          && request.resource.data.recordedBy == request.auth.uid
+          && str(request.resource.data.recordedByName, 100)
+          && request.resource.data.createdAt == request.time;
+        allow delete: if admin();
+      }
+    }
+
+    // ---- Money ----------------------------------------------------------------
+    function validAward(d) {
+      return d.keys().hasOnly(['companyId', 'companyName', 'kind', 'title', 'season', 'stage',
+          'pledgedCents', 'inKind', 'applyBy', 'reportDue', 'notes', 'payments', 'createdBy',
+          'createdAt', 'updatedBy', 'updatedAt'])
+        && str(d.companyId, 128) && str(d.companyName, 200)
+        && d.kind in ['sponsorship', 'grant']
+        && str(d.title, 200) && str(d.season, 40)
+        && d.stage in ['proposed', 'committed', 'declined']
+        && d.pledgedCents is int && d.pledgedCents >= 0 && d.pledgedCents <= 100000000000
+        && str(d.inKind, 500) && day(d.applyBy) && day(d.reportDue) && str(d.notes, 4000)
+        && d.payments is list && d.payments.size() <= 100
+        // Money can only be recorded against something that was committed.
+        && (d.payments.size() == 0 || d.stage == 'committed')
+        && d.updatedBy == request.auth.uid
+        && d.updatedAt == request.time;
+    }
+
+    match /awards/{awardId} {
+      allow read: if approved();
+      allow create: if approved() && validAward(request.resource.data)
+        && request.resource.data.payments.size() == 0
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update: if approved() && validAward(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        // Members may only add payments; removing or rewriting one takes an admin.
+        && (admin() || request.resource.data.payments.hasAll(resource.data.payments));
+      allow delete: if admin() && resource.data.payments.size() == 0;
+    }
+
+    // ---- Community grant submissions ------------------------------------------
+    // Pending ones are visible to admins and the person who sent them; approved ones are public.
+    match /submissions/{submissionId} {
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.submittedBy == request.auth.uid)
+        || admin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['grant', 'status', 'submittedBy', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.submittedBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.grant is map
+        && request.resource.data.grant.keys().size() <= 24
+        && str(request.resource.data.grant.title, 160)
+        && str(request.resource.data.grant.organization, 120)
+        && str(request.resource.data.grant.description, 2000)
+        && webUrl(request.resource.data.grant.applicationUrl)
+        && webUrl(request.resource.data.grant.sourceUrl);
+      // Approving cannot change what was submitted.
+      allow update: if admin() && changedOnly(['status'])
+        && request.resource.data.status in ['pending', 'approved'];
+      allow delete: if admin();
+    }
+  }
+}
