@@ -62,6 +62,7 @@ const ORG_WORDS: Record<OrgType, { article: string; words: string }> = {
   PRIVATE_SCHOOL: { article: "a", words: "private school" },
   NONPROFIT_501C3: { article: "a", words: "501(c)(3) nonprofit" },
   INDEPENDENT_COMMUNITY: { article: "an", words: "independent community group" },
+  HOMESCHOOL: { article: "a", words: "homeschool group" },
 };
 
 type Option = { value: string; label: string };

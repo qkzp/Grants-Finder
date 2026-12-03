@@ -1,0 +1,83 @@
+/* Shared form and layout pieces for the money, import and settings screens. Colours come from app/globals.css. */
+.stack { display: grid; gap: 12px; align-content: start; min-width: 0; }
+
+.panel {
+  display: grid; gap: 12px; align-content: start; min-width: 0;
+  background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 10px; padding: 18px;
+}
+
+.fields {
+  display: grid; gap: 12px; align-items: end; min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.fields.match { align-items: start; }
+.field { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+
+:is(.panel, .fields, .stack) > label,
+.field > label,
+.list label {
+  display: grid; gap: 4px; min-width: 0; font-weight: 600; color: var(--c-text-2);
+}
+:is(.panel, .fields, .stack, .list) :is(input, select, textarea) {
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
+  background: var(--c-bg); color: var(--c-text); font: inherit; font-weight: 400;
+  border: 1px solid var(--c-line-strong); border-radius: var(--r);
+}
+:is(.panel, .fields, .stack, .list) textarea { min-height: 96px; resize: vertical; }
+:is(.panel, .fields, .stack, .list) :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--c-accent-soft); outline-offset: 1px; border-color: var(--c-accent);
+}
+:is(.panel, .fields, .stack, .list) :is(input, select, textarea):disabled { opacity: 0.6; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 16px; border-radius: var(--r);
+  background: var(--c-accent); color: var(--c-on-accent); border: 1px solid var(--c-accent);
+  font: 700 0.95rem/1.2 var(--font); text-decoration: none; cursor: pointer; max-width: 100%;
+}
+.button:hover { background: var(--c-accent-hover); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.quiet { background: var(--c-bg); color: var(--c-text); border-color: var(--c-line-strong); }
+.quiet:hover { background: var(--c-bg-2); }
+.danger { background: var(--c-bg); color: var(--c-red); border-color: var(--c-red); }
+.danger:hover { background: var(--c-red-soft); }
+
+.message {
+  border: 1px solid var(--c-line); border-radius: var(--r); padding: 10px 12px;
+  background: var(--c-bg); overflow-wrap: anywhere; display: grid; gap: 10px;
+}
+.error { border-color: var(--c-red); color: var(--c-red); }
+.ok { border-color: var(--c-green); color: var(--c-green); }
+.warn { border: 2px solid var(--c-amber); background: #fff6dd; color: var(--c-text); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+.list > li {
+  display: grid; gap: 8px; align-content: start; min-width: 0;
+  background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 8px; padding: 12px 14px;
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-width: 0; }
+.push { margin-left: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.inline { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--c-text-3); }
+.small { font-size: 0.875rem; }
+.samples { overflow-wrap: anywhere; }
+
+.status {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 99px;
+  font-size: 0.85rem; font-weight: 700; background: var(--c-bg-2); border: 1px solid var(--c-line);
+}
+.proposed, .planned { background: var(--c-bg-2); }
+.contacted, .replied { background: var(--c-accent-soft); border-color: transparent; color: var(--c-accent); }
+.committed, .sponsored { background: #e4f3e8; border-color: transparent; color: var(--c-green); }
+.declined { background: var(--c-red-soft); border-color: transparent; color: var(--c-red); }
+
+.figures { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.figure { display: grid; gap: 2px; min-width: 0; }
+.figure span { color: var(--c-text-3); font-size: 0.9rem; }
+.figure strong { font: 700 2rem/1.2 var(--font-display); overflow-wrap: anywhere; }
+
+.more > summary { display: flex; align-items: center; min-height: 44px; padding: 8px 0; cursor: pointer; font-weight: 600; }

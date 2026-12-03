@@ -1,0 +1,181 @@
+/* Sponsorship tracker screens. Everything sits under .tracker (set by app/sponsors/layout.tsx),
+   so these rules never reach the grant finder. Colors come from the --c-* tokens in app/globals.css. */
+
+.tracker {
+  min-height: 100dvh;
+  background: var(--c-bg-2);
+  color: var(--c-text);
+  font-family: var(--font);
+}
+
+.tracker :global(h1), .tracker :global(h2), .tracker :global(h3) {
+  font-family: var(--font-display), var(--font);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.tracker :global(h1) { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 700; }
+.tracker :global(h2) { font-size: 1.3rem; font-weight: 700; }
+.tracker :global(h3) { font-size: 1.05rem; }
+.tracker p { margin: 0; max-width: 70ch; }
+.tracker a { color: var(--c-accent); text-underline-offset: 3px; }
+.tracker :global(.muted) { color: var(--c-text-3); }
+.tracker :global(.small) { font-size: 0.9rem; }
+.tracker :global(.num) { font-variant-numeric: tabular-nums; }
+.tracker :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* Header */
+.tracker :global(.top) { background: var(--c-text); color: var(--c-bg); }
+.tracker :global(.top-row) {
+  max-width: 1060px; margin: 0 auto; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+}
+.tracker :global(.top a) { color: var(--c-bg); }
+.tracker :global(.brand) {
+  font-family: var(--font-display), var(--font); font-weight: 700; font-size: 1.15rem;
+  text-decoration: none; margin-right: auto; overflow-wrap: anywhere;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.tracker :global(.top-search) { display: flex; gap: 6px; flex: 1 1 220px; max-width: 340px; }
+.tracker :global(.top-search input) { min-height: 44px; }
+.tracker :global(.top-search button) { min-height: 44px; background: var(--c-accent); border-color: var(--c-accent); }
+.tracker :global(.top) button { min-height: 44px; }
+.tracker :global(.top) a { min-height: 44px; display: inline-flex; align-items: center; }
+.tracker :global(.top) button:global(.quiet) { padding-inline: 14px; color: inherit; }
+.tracker :global(.nav) { max-width: 1060px; margin: 0 auto; padding: 0 8px; display: flex; flex-wrap: wrap; }
+.tracker :global(.nav) a {
+  padding: 10px; min-height: 44px; box-sizing: border-box; text-decoration: none; white-space: nowrap; color: var(--c-bg);
+  border-bottom: 3px solid transparent; opacity: 0.85;
+}
+.tracker :global(.nav) a[aria-current="page"] { border-color: var(--c-accent-soft); opacity: 1; font-weight: 700; }
+.tracker :global(.badge) {
+  background: var(--c-accent); color: #fff; border-radius: 99px; padding: 0 7px; margin-left: 5px;
+  font-size: 0.8rem; font-weight: 700;
+}
+
+/* Layout */
+.tracker main {
+  max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px;
+  display: grid; gap: 28px; align-content: start;
+}
+.tracker main > * { min-width: 0; }
+.tracker section { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.tracker :global(.title-row) { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.tracker :global(.columns) { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.tracker :global(.panel) {
+  background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 10px;
+  padding: 18px; display: grid; gap: 12px; min-width: 0;
+}
+.tracker :global(.row) { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.tracker :global(.row .push) { margin-left: auto; }
+.tracker :global(.actions) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tracker :global(.actions .button) { white-space: normal; text-align: center; max-width: 100%; }
+.tracker :global(.wide) { grid-column: 1 / -1; }
+
+/* Forms */
+.tracker input, .tracker select, .tracker textarea {
+  font: inherit; color: inherit; background: var(--c-bg); border: 1px solid var(--c-line-strong);
+  border-radius: var(--r); padding: 8px 10px; width: 100%; min-width: 0; min-height: 44px;
+}
+.tracker textarea { min-height: 84px; resize: vertical; }
+.tracker input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; }
+.tracker input[type="file"] { min-width: 0; }
+.tracker label { display: grid; gap: 4px; font-weight: 700; font-size: 0.92rem; min-width: 0; }
+.tracker label > input, .tracker label > select, .tracker label > textarea { font-weight: 400; font-size: 1rem; }
+.tracker :global(label.check) { display: flex; gap: 8px; align-items: center; font-weight: 400; font-size: 1rem; min-height: 44px; }
+.tracker form { display: grid; gap: 12px; margin: 0; min-width: 0; }
+.tracker form:global(.inline) { display: inline-grid; gap: 4px; }
+.tracker form:global(.top-search) { display: flex; }
+.tracker :global(.fields) {
+  display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); align-items: end;
+}
+
+/* Buttons */
+.tracker button, .tracker :global(.button) {
+  font: 700 0.95rem var(--font); min-height: 44px; padding: 8px 16px; border-radius: var(--r); cursor: pointer;
+  border: 1px solid var(--c-accent); background: var(--c-accent); color: var(--c-on-accent); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; justify-self: start; white-space: nowrap;
+}
+.tracker button:hover:not(:disabled) { background: var(--c-accent-hover); border-color: var(--c-accent-hover); }
+.tracker button:global(.quiet), .tracker :global(.button.quiet) {
+  background: transparent; color: var(--c-accent); border-color: var(--c-line-strong);
+}
+.tracker button:global(.quiet):hover:not(:disabled) { background: var(--c-accent-soft); }
+.tracker button.danger { background: transparent; color: var(--c-red); border-color: var(--c-line-strong); }
+.tracker button:disabled { opacity: 0.55; cursor: wait; }
+
+/* Messages */
+.tracker :global(.message) { border-radius: var(--r); padding: 10px 12px; border: 1px solid; background: var(--c-bg); overflow-wrap: anywhere; }
+.tracker :global(.message.error) { border-color: var(--c-red); color: var(--c-red); }
+.tracker :global(.message.ok) { border-color: var(--c-green); color: var(--c-green); }
+.tracker :global(.message.warn) { border: 2px solid var(--c-amber); background: #fff6dd; display: grid; gap: 10px; color: var(--c-text); }
+
+/* Dashboard hero */
+.tracker :global(.check-hero) { display: grid; gap: 14px; }
+.tracker :global(.check-hero) h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; }
+.tracker :global(.check-hero) form { display: flex; flex-wrap: wrap; gap: 8px; }
+.tracker :global(.check-hero) input { flex: 1 1 260px; min-height: 58px; font-size: 1.2rem; border: 2px solid var(--c-text); }
+.tracker :global(.check-hero) button { min-height: 58px; padding-inline: 28px; font-size: 1.1rem; }
+
+/* Claim tag */
+.tracker :global(.tag) {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--c-accent-soft); color: var(--c-accent);
+  font-weight: 700; font-size: 0.9rem; padding: 4px 12px; border-radius: 4px; justify-self: start;
+}
+.tracker :global(.tag.free) { background: var(--c-bg-2); color: var(--c-text-2); border: 1px dashed var(--c-line-strong); }
+
+/* Status chips */
+.tracker :global(.status) {
+  display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 1px 9px; border-radius: 4px;
+  border: 1px solid currentColor; white-space: nowrap; color: var(--c-accent);
+}
+.tracker :global(.status.planned) { color: var(--c-text-3); border-style: dashed; }
+.tracker :global(.status.contacted), .tracker :global(.status.proposed) { color: var(--c-accent); }
+.tracker :global(.status.replied) { color: #6b3fa0; }
+.tracker :global(.status.declined) { color: var(--c-red); }
+.tracker :global(.status.sponsored), .tracker :global(.status.committed) {
+  color: #fff; background: var(--c-green); border-color: var(--c-green);
+}
+
+/* Lists */
+.tracker :global(.list) {
+  list-style: none; margin: 0; padding: 0; background: var(--c-bg); border: 1px solid var(--c-line);
+  border-radius: 10px;
+}
+.tracker :global(.list) > li {
+  padding: 12px 16px; display: grid; gap: 6px; border-top: 1px solid var(--c-line); min-width: 0; overflow-wrap: anywhere;
+}
+.tracker :global(.list) > li:first-child { border-top: 0; }
+.tracker :global(.list) > li.row { display: flex; }
+
+/* Money figures and outreach counts */
+.tracker :global(.figures) { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tracker :global(.figure) { display: grid; }
+.tracker :global(.figure) strong { font: 700 1.8rem/1.2 var(--font-display), var(--font); overflow-wrap: anywhere; }
+.tracker :global(.meter) { height: 14px; background: var(--c-accent-soft); border-radius: 4px; overflow: hidden; }
+.tracker :global(.meter) > span { display: block; height: 100%; background: var(--c-accent); border-radius: 0 4px 4px 0; }
+.tracker :global(.counts) { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.tracker :global(.counts) a {
+  background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 8px; padding: 10px 12px;
+  text-decoration: none; color: var(--c-text); display: grid;
+}
+.tracker :global(.counts) strong { font: 700 1.6rem var(--font-display), var(--font); }
+
+/* Disclosure */
+.tracker details > summary { cursor: pointer; font-weight: 700; color: var(--c-accent); padding: 4px 0; min-height: 44px; display: flex; align-items: center; }
+.tracker :global(.list) a { display: inline-block; padding-block: 10px; }
+.tracker :global(.title-row) nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.tracker details > summary ~ * { margin-top: 10px; }
+
+/* Pre-formatted mail text */
+.tracker pre.mail { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.95rem/1.5 var(--font); margin: 0; }
+.tracker code { overflow-wrap: anywhere; }
+
+/* Small screens */
+@media (max-width: 480px) {
+  .tracker :global(.top-row) { padding: 10px 12px; }
+  .tracker main { padding: 20px 16px 48px; gap: 24px; }
+  .tracker :global(.check-hero) form { flex-direction: column; }
+  .tracker :global(.check-hero) button { width: 100%; }
+  .tracker :global(.nav) a { padding: 10px 8px; }
+}

@@ -1,0 +1,31 @@
+/* Money screens. Colours come from app/globals.css. */
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch a {
+  flex: 1 1 0; min-width: max-content; max-width: 180px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center; padding: 8px 12px;
+  border: 1px solid var(--c-line-strong); border-radius: var(--r); background: var(--c-bg);
+  text-decoration: none; font-weight: 700;
+}
+.switch a[aria-current="page"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
+
+.dueLinks { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.dueLinks a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.dueLinks a.late { color: var(--c-red); }
+.dueLinks a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 3px; }
+
+.item { border-left: 5px solid transparent; }
+.item.overdue { border-left-color: var(--c-red); }
+.item.soon { border-left-color: var(--c-amber); }
+.name { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.05rem; font-weight: 700; padding: 2px 0; overflow-wrap: anywhere; }
+
+.deadline { justify-self: start; font-weight: 700; border-radius: 4px; }
+.deadline.overdue { color: var(--c-red); border: 2px solid var(--c-red); padding: 2px 8px; }
+.deadline.soon { background: #fff1c2; color: var(--c-text); padding: 2px 8px; }
+.deadline.later { font-weight: 400; }
+
+/* Form fields that follow the Type choice. Without :has() support every field stays visible. */
+.grantText { display: none; }
+.form:has(select[name="kind"] > option[value="grant"]:checked) .grantText { display: inline; }
+.form:has(select[name="kind"] > option[value="grant"]:checked) .sponsorshipText { display: none; }
+.form:has(select[name="kind"] > option[value="grant"]:checked) .sponsorshipOnly { display: none; }
+.form:has(select[name="kind"] > option[value="sponsorship"]:checked) .grantOnly { display: none; }

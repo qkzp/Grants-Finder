@@ -1,0 +1,5 @@
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.long { min-width: 0; }
+.long:has(details[open]) .preview { display: none; }
+.long details[open] .more,
+.long details:not([open]) .less { display: none; }

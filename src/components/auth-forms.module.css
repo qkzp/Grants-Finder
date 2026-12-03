@@ -1,0 +1,208 @@
+/* Sign-in, pending and reset-password screens. Uses the tokens in src/app/globals.css. */
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: start center;
+  padding: var(--s-5) var(--s-3);
+  background: var(--c-bg-2);
+  color: var(--c-text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r);
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--c-text-3);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display), var(--font-ui), system-ui, sans-serif;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subheading {
+  margin: 0;
+  font-family: var(--font-display), var(--font-ui), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.text,
+.muted {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--c-text-3);
+  font-size: 0.875rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.label {
+  display: grid;
+  gap: var(--s-1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  font: inherit;
+  font-weight: 400;
+  color: var(--c-text);
+  background: var(--c-bg);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--c-on-accent);
+  background: var(--c-accent);
+  border: 0;
+  border-radius: var(--r);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button:hover {
+  background: var(--c-accent-hover);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.quiet {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: var(--s-1) var(--s-2);
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--c-accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiet:disabled {
+  opacity: 0.6;
+}
+
+.message {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ok {
+  background: var(--c-accent-soft);
+  color: var(--c-text);
+}
+
+.error {
+  background: var(--c-red-soft);
+  color: var(--c-red);
+}
+
+.warn {
+  background: var(--c-red-soft);
+  color: var(--c-amber);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.step {
+  display: grid;
+  gap: var(--s-1);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line);
+}
+
+.stepHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px var(--s-2);
+  border-radius: 999px;
+  background: var(--c-bg-2);
+  color: var(--c-text-2);
+  white-space: nowrap;
+}
+
+.badgeDone {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+
+.identity {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--s-3);
+  }
+  .heading {
+    font-size: 1.5rem;
+  }
+}

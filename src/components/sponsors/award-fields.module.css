@@ -1,0 +1,6 @@
+/* Type-dependent wording and fields. The :has() rules read the Type select on the same form. */
+.grantText { display: none; }
+.form:has(select[name="kind"] > option[value="grant"]:checked) .grantText { display: inline; }
+.form:has(select[name="kind"] > option[value="grant"]:checked) .sponsorshipText { display: none; }
+.form:has(select[name="kind"] > option[value="grant"]:checked) .sponsorshipOnly { display: none; }
+.form:has(select[name="kind"] > option[value="sponsorship"]:checked) .grantOnly { display: none; }

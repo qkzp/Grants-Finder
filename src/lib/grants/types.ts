@@ -16,6 +16,7 @@ export const ORG_TYPES = [
   "PRIVATE_SCHOOL",
   "NONPROFIT_501C3",
   "INDEPENDENT_COMMUNITY",
+  "HOMESCHOOL",
 ] as const;
 export type OrgType = (typeof ORG_TYPES)[number];
 

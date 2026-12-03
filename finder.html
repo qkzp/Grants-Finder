@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRST Grant Finder and Sponsor Tracker</title>
+<style>
+  /* Plain CSS. No utility classes, no grid cards. */
+  :root {
+    --ink: #161616;
+    --ink-2: #4a4a4a;
+    --ink-3: #6b6b6b;
+    --paper: #ffffff;
+    --rule: #d9d9d9;
+    --accent: #2b37c9;
+    --accent-soft: #eef0fd;
+    --red: #b42318;
+    --amber: #92400e;
+    --green: #166534;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; line-height: 1.2; margin: 0; }
+  h1 { font-size: 30px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 18px; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 8px; top: 8px; background: var(--paper); padding: 8px; z-index: 10; }
+
+  /* Header and tabs */
+  .top { border-bottom: 1px solid var(--rule); padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 20px; font-weight: 800; }
+  .brand svg { width: 26px; height: 26px; fill: var(--accent); }
+  .brand span.first { color: var(--accent); }
+  .tabs { display: flex; gap: 4px; }
+  .tab { min-height: 44px; padding: 8px 16px; border: 0; border-radius: var(--radius); background: transparent; font-weight: 600; }
+  .tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+  .tab:hover { background: #f4f4f4; }
+
+  main { padding: 24px 20px 64px; max-width: 920px; margin: 0 auto; }
+  .panel[hidden] { display: none; }
+  .intro { margin-top: 8px; color: var(--ink-2); max-width: 60ch; }
+  .note { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--amber); background: #fff8eb; color: var(--ink-2); font-size: 15px; }
+
+  /* Form controls */
+  .toolbar { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { font-size: 14px; font-weight: 600; color: var(--ink-3); }
+  .field input, .field select, .field textarea {
+    min-height: 44px; padding: 8px 10px; border: 1px solid #8a8a8a; border-radius: var(--radius); background: var(--paper);
+  }
+  .field.search { flex: 1 1 260px; }
+  .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .link { background: none; border: 0; padding: 10px 0; color: var(--accent); text-decoration: underline; min-height: 44px; }
+
+  .btn { min-height: 44px; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--ink); background: var(--paper); font-weight: 600; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { background: #f2f2f2; }
+  .btn.primary:hover { background: #2230ad; }
+
+  /* Lists (no card grid) */
+  .count { margin-top: 20px; font-weight: 700; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .section-head { margin-top: 28px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .section-head .n { font-size: 14px; color: var(--ink-3); font-weight: 600; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+  .item-main { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; justify-content: space-between; }
+  .item-title { font-weight: 700; font-size: 17px; }
+  .item-title button { background: none; border: 0; padding: 0; text-align: left; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; min-height: 44px; display: inline; }
+  .item-meta { color: var(--ink-2); font-size: 15px; }
+  .due { font-weight: 700; }
+  .due.now { color: var(--red); }
+  .due.soon { color: var(--amber); }
+  .item-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .detail { margin-top: 10px; padding: 12px 14px; background: #fafafa; border-radius: var(--radius); }
+  .detail dl { margin: 0; }
+  .detail dt { font-weight: 700; margin-top: 8px; }
+  .detail dd { margin: 2px 0 0; color: var(--ink-2); }
+  .warn { color: var(--red); font-weight: 700; }
+  .verify { margin-top: 10px; padding: 10px 12px; background: #fff8eb; border-left: 4px solid var(--amber); }
+  .verify strong { color: var(--amber); }
+  .verify ul { margin: 6px 0 0; padding-left: 20px; }
+
+  .empty { padding: 20px 0; color: var(--ink-2); }
+  .totals { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .totals div { min-width: 0; }
+  .totals .label { font-size: 14px; color: var(--ink-3); font-weight: 600; }
+  .totals .value { font-size: 22px; font-weight: 700; font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+
+  .status { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; font-weight: 600; background: #f0f0f0; color: var(--ink-2); }
+  .status.contacted { background: var(--accent-soft); color: var(--accent); }
+  .status.committed { background: #e8f6ee; color: var(--green); }
+  .status.declined { background: #f5f5f5; color: var(--ink-3); }
+
+  .live { position: absolute; left: -9999px; }
+
+  @media (max-width: 639px) {
+    h1 { font-size: 26px; }
+    .tabs { width: 100%; }
+    .tab { flex: 1 1 0; padding-inline: 8px; }
+    .toolbar .field { flex: 1 1 100%; }
+    .btn { width: 100%; }
+    .btn.inline { width: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand" aria-label="FIRST Grant Finder">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75L12 1.5Zm0 6a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+    <div><span class="first">FIRST</span> Grant Finder</div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-grants" aria-controls="panel-grants" aria-selected="true" data-tab="grants">Grants</button>
+    <button class="tab" role="tab" id="tab-sponsors" aria-controls="panel-sponsors" aria-selected="false" tabindex="-1" data-tab="sponsors">Sponsors</button>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="note">Example data only. This page is not connected to the database, so changes are not saved.</div>
+
+  <!-- GRANTS -->
+  <section id="panel-grants" class="panel" role="tabpanel" aria-labelledby="tab-grants">
+    <h1>What can your team still apply for?</h1>
+    <p class="intro">Grants for FIRST teams, sorted by deadline. Open a grant to see who can apply and what to check first.</p>
+
+    <form class="toolbar" onsubmit="return false" aria-label="Find grants">
+      <div class="field">
+        <label for="g-program">Program</label>
+        <select id="g-program"><option value="">All programs</option><option>FLL</option><option>FTC</option><option>FRC</option></select>
+      </div>
+      <div class="field">
+        <label for="g-org">Organization</label>
+        <select id="g-org"><option value="">Any organization</option><option value="school">School</option><option value="nonprofit">501(c)(3) nonprofit</option><option value="community">Community group</option></select>
+      </div>
+      <div class="field search">
+        <label for="g-q">Search</label>
+        <input id="g-q" type="search" placeholder="Sponsor, keyword or state">
+      </div>
+      <label class="check"><input type="checkbox" id="g-payfirst"> Pay-first only</label>
+    </form>
+
+    <p class="count" id="g-count" aria-live="polite"></p>
+    <div id="g-list"></div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="panel-sponsors" class="panel" role="tabpanel" aria-labelledby="tab-sponsors" hidden>
+    <h1>Sponsor tracker</h1>
+    <p class="intro">Who you have contacted, what they pledged and what has arrived. Each company has one owner so two people do not reach out twice.</p>
+
+    <div class="totals" aria-label="Totals">
+      <div><div class="label">Pledged</div><div class="value" id="s-pledged"></div></div>
+      <div><div class="label">Received</div><div class="value" id="s-received"></div></div>
+      <div><div class="label">Companies</div><div class="value" id="s-count"></div></div>
+    </div>
+
+    <form class="toolbar" onsubmit="return false" aria-label="Find companies">
+      <div class="field search">
+        <label for="s-q">Search companies</label>
+        <input id="s-q" type="search" placeholder="Company, contact or domain">
+      </div>
+      <div class="field">
+        <label for="s-status">Status</label>
+        <select id="s-status"><option value="">All statuses</option><option value="new">Not contacted</option><option value="contacted">Contacted</option><option value="committed">Committed</option><option value="declined">Declined</option></select>
+      </div>
+    </form>
+
+    <div class="section-head"><h2>Companies</h2><span class="n" id="s-n"></span></div>
+    <ul class="items" id="s-list"></ul>
+  </section>
+</main>
+
+<script>
+  // Example data. Replace with the app's database later.
+  const GRANTS = [
+    { id: 1, title: "Walmart Spark Good Local Grants", org: "Walmart", program: "FTC", type: "school", amount: "$250 to $5,000", due: "2026-11-30", payFirst: false, state: "National", summary: "Local grants for STEM programs that serve students in communities where Walmart operates.", who: "Public or charter schools, and nonprofits that serve the same area as a Walmart facility.", verify: ["Must share a service area with a Walmart, Sam's Club or distribution center", "The official page gives two Cycle 3 end dates (November 30 and December 31)"], url: "#" },
+    { id: 2, title: "John Deere FIRST Grant (2026-2027)", org: "John Deere", program: "FTC", type: "school", amount: "Varies", due: "2026-12-18", payFirst: true, state: "Home communities", summary: "Grants for FIRST teams in John Deere home communities.", who: "Teams in or near a John Deere home community, or with a Deere employee mentor.", verify: ["Check whether FTC closed on Sep 25 or is open until Dec 25"], url: "#" },
+    { id: 3, title: "Air & Space Forces Association Educator Grant", org: "Air & Space Forces Association", program: "FLL", type: "community", amount: "Up to $600", due: "2026-12-15", payFirst: false, state: "National", summary: "Support for educators running aerospace STEM activities.", who: "Educators and schools running FLL or similar STEM programs.", verify: [], url: "#" },
+    { id: 4, title: "Adams-Columbia Electric Cooperative STEM Grant", org: "Adams-Columbia Electric Cooperative", program: "FRC", type: "nonprofit", amount: "Up to $1,000", due: "2027-01-31", payFirst: false, state: "Indiana", summary: "Local STEM grants from a rural electric cooperative.", who: "K-12 schools, homeschool groups and organizations in the co-op service area.", verify: ["Confirm the service area before applying"], url: "#" }
+  ];
+
+  const SPONSORS = [
+    { id: 1, name: "Acme Robotics", domain: "acme.example", contact: "Jordan Lee", status: "contacted", pledged: 2500, received: 0, follow: "2026-12-10", note: "Asked about a parts donation. Follow up after the holidays." },
+    { id: 2, name: "Bright Fabrication", domain: "bright.example", contact: "Sam Patel", status: "committed", pledged: 1000, received: 400, follow: "2026-12-20", note: "Half sent. Balance due at kickoff." },
+    { id: 3, name: "Crest Logistics", domain: "crest.example", contact: "Riley Chen", status: "new", pledged: 0, received: 0, follow: "", note: "" },
+    { id: 4, name: "Delta Credit Union", domain: "delta.example", contact: "Alex Morgan", status: "declined", pledged: 0, received: 0, follow: "", note: "Not this season." }
+  ];
+
+  const money = n => "$" + n.toLocaleString("en-US");
+
+  // Tabs: arrow keys move between them, as the WAI-ARIA tab pattern expects.
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function show(name) {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById("panel-" + t.dataset.tab).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.dataset.tab));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); show(next.dataset.tab);
+    });
+  });
+
+  // Grants
+  function dueText(iso) {
+    const days = Math.round((new Date(iso + "T00:00:00") - new Date("2026-12-03T00:00:00")) / 86400000);
+    const cls = days <= 7 ? "now" : days <= 30 ? "soon" : "";
+    const label = days < 0 ? "Closed" : days === 0 ? "Due today" : days === 1 ? "Due tomorrow" : "Due in " + days + " days";
+    return { cls, label, date: new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) };
+  }
+  function renderGrants() {
+    const program = document.getElementById("g-program").value;
+    const org = document.getElementById("g-org").value;
+    const q = document.getElementById("g-q").value.trim().toLowerCase();
+    const payFirst = document.getElementById("g-payfirst").checked;
+    const rows = GRANTS.filter(g =>
+      (!program || g.program === program) &&
+      (!org || g.type === org) &&
+      (!payFirst || g.payFirst) &&
+      (!q || (g.title + " " + g.org + " " + g.state).toLowerCase().includes(q))
+    ).sort((a, b) => a.due.localeCompare(b.due));
+    document.getElementById("g-count").textContent = rows.length + (rows.length === 1 ? " grant matches" : " grants match");
+    const list = document.getElementById("g-list");
+    if (!rows.length) { list.innerHTML = '<p class="empty">No grants match these filters. Try clearing the search.</p>'; return; }
+    list.innerHTML = '<ul class="items">' + rows.map(g => {
+      const d = dueText(g.due);
+      return `<li class="item">
+        <div class="item-main">
+          <div class="item-title"><button type="button" aria-expanded="false" aria-controls="g-d-${g.id}" data-open="${g.id}">${g.title}</button></div>
+          <div class="due ${d.cls}">${d.label} <span class="item-meta">· ${d.date}</span></div>
+        </div>
+        <div class="item-meta">${g.org} · ${g.amount}${g.payFirst ? ' · <span class="warn">Do not pay FIRST registration yet</span>' : ""}</div>
+        <div class="detail" id="g-d-${g.id}" hidden>
+          <p>${g.summary}</p>
+          <dl>
+            <dt>Who can apply</dt><dd>${g.who}</dd>
+            <dt>Location</dt><dd>${g.state}</dd>
+          </dl>
+          ${g.verify.length ? `<div class="verify"><strong>Verify before applying</strong><ul>${g.verify.map(v => "<li>" + v + "</li>").join("")}</ul></div>` : ""}
+          <div class="item-actions"><a href="${g.url}" target="_blank" rel="noopener noreferrer">Apply on sponsor's site (opens in a new tab)</a></div>
+        </div>
+      </li>`;
+    }).join("") + "</ul>";
+  }
+  ["g-program", "g-org", "g-q", "g-payfirst"].forEach(id => document.getElementById(id).addEventListener("input", renderGrants));
+  document.getElementById("g-list").addEventListener("click", e => {
+    const b = e.target.closest("[data-open]");
+    if (!b) return;
+    const d = document.getElementById("g-d-" + b.dataset.open);
+    d.hidden = !d.hidden;
+    b.setAttribute("aria-expanded", !d.hidden);
+  });
+
+  // Sponsors
+  function renderSponsors() {
+    const q = document.getElementById("s-q").value.trim().toLowerCase();
+    const st = document.getElementById("s-status").value;
+    const rows = SPONSORS.filter(s =>
+      (!st || s.status === st) &&
+      (!q || (s.name + " " + s.contact + " " + s.domain).toLowerCase().includes(q))
+    );
+    document.getElementById("s-pledged").textContent = money(SPONSORS.reduce((a, s) => a + s.pledged, 0));
+    document.getElementById("s-received").textContent = money(SPONSORS.reduce((a, s) => a + s.received, 0));
+    document.getElementById("s-count").textContent = String(SPONSORS.length);
+    document.getElementById("s-n").textContent = rows.length + " shown";
+    const list = document.getElementById("s-list");
+    if (!rows.length) { list.innerHTML = '<li class="empty">No companies match these filters.</li>'; return; }
+    list.innerHTML = rows.map(s => {
+      const label = { new: "Not contacted", contacted: "Contacted", committed: "Committed", declined: "Declined" }[s.status];
+      return `<li class="item">
+        <div class="item-main">
+          <div class="item-title">${s.name}</div>
+          <span class="status ${s.status}">${label}</span>
+        </div>
+        <div class="item-meta">${s.contact} · ${s.domain}</div>
+        <div class="item-meta">Pledged ${money(s.pledged)} · Received ${money(s.received)}${s.follow ? " · Follow up " + new Date(s.follow + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}</div>
+        ${s.note ? `<div class="item-meta">${s.note}</div>` : ""}
+      </li>`;
+    }).join("");
+  }
+  ["s-q", "s-status"].forEach(id => document.getElementById(id).addEventListener("input", renderSponsors));
+
+  renderGrants();
+  renderSponsors();
+</script>
+</body>
+</html>

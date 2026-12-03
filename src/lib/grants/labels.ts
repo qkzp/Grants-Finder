@@ -44,6 +44,7 @@ export const ORG_TYPE_LABELS: Record<OrgType, string> = {
   PRIVATE_SCHOOL: "Private School",
   NONPROFIT_501C3: "501(c)(3) Nonprofit",
   INDEPENDENT_COMMUNITY: "Independent / Community Team",
+  HOMESCHOOL: "Homeschool group",
 };
 
 export const FUNDING_LABELS: Record<FundingCategory, string> = {

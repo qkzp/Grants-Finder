@@ -1,0 +1,13 @@
+/* Settings screen only. Shared form and layout pieces are in settings-ui.module.css. */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; text-decoration: none;
+  background: var(--c-bg); border: 1px solid var(--c-line-strong); border-radius: 99px;
+  font-weight: 700; font-size: 0.95rem;
+}
+.jump a:hover { background: var(--c-accent-soft); }
+.who { overflow-wrap: anywhere; }
+.state { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.members { display: grid; gap: 8px; }
+.waiting { border-color: var(--c-amber); background: #fff6dd; }
+.more > summary { display: flex; align-items: center; min-height: 44px; padding: 8px 0; }

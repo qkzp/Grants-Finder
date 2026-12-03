@@ -1,0 +1,5 @@
+/* Dashboard only. Colors come from the tokens in app/globals.css. */
+.passed { color: var(--c-red); font-weight: 700; }
+.soon { color: var(--c-text); font-weight: 700; }
+/* A summary is accent-colored by default; this one keeps the warning color. */
+details > summary.passed { color: var(--c-red); }

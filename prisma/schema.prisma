@@ -35,6 +35,7 @@ enum OrgType {
   PRIVATE_SCHOOL
   NONPROFIT_501C3
   INDEPENDENT_COMMUNITY
+  HOMESCHOOL
 }
 
 enum TeamStage {
@@ -108,4 +109,385 @@ model Grant {
   lastVerifiedAt DateTime?
 
   @@index([publishStatus])
+}
+
+// ---------------------------------------------------------------- Sponsorship Tracker
+// Ported from the tracker's db/migrations/001_init.sql. Prisma model names are fixed by
+// docs/merge-plan.md; @@map/@map keep the tracker's Postgres names. What Prisma cannot express
+// (check constraints, partial and expression indexes, the outreach composite FK, triggers,
+// functions, seed rows) lives in prisma/migrations/20261202000000_sponsors/migration.sql.
+// Enum values are lower-case to match the tracker's string literals.
+
+enum OrgStatus {
+  planned
+  contacted
+  replied
+  declined
+  sponsored
+
+  @@map("org_status")
+}
+
+enum OutreachChannel {
+  email
+  phone
+  in_person
+  web_form
+  other
+
+  @@map("outreach_channel")
+}
+
+enum EmailSource {
+  forwarded
+  pasted
+
+  @@map("email_source")
+}
+
+enum AwardKind {
+  sponsorship
+  grant
+
+  @@map("award_kind")
+}
+
+enum AwardStage {
+  proposed
+  committed
+  declined
+
+  @@map("award_stage")
+}
+
+// ---- Better Auth (default model names and field names; the adapter maps them to these tables)
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false) @map("email_verified")
+  image         String?
+  /// Check: 'admin' | 'member'.
+  role          String   @default("member")
+  /// Check: 'pending' | 'approved' | 'disabled'.
+  status        String   @default("pending")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  sessions      Session[]
+  accounts      Account[]
+  memberAliases MemberAlias[]
+
+  organizationsCreated Organization[] @relation("OrganizationCreatedBy")
+  organizationsUpdated Organization[] @relation("OrganizationUpdatedBy")
+  contactsCreated      Contact[]
+  claims               Claim[]
+  emailsSubmitted      Email[]
+  outreachRecorded     Outreach[]
+  awardsCreated        Award[]        @relation("AwardCreatedBy")
+  awardsUpdated        Award[]        @relation("AwardUpdatedBy")
+  payments             Payment[]
+  auditLogs            AuditLog[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  userId    String   @map("user_id")
+  token     String   @unique
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "session_user_idx")
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  userId                String    @map("user_id")
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at") @db.Timestamptz(6)
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at") @db.Timestamptz(6)
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "account_user_idx")
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([identifier], map: "verification_identifier_idx")
+  @@map("verification")
+}
+
+/// Better Auth rate limiter (database storage). lastRequest is epoch milliseconds: BigInt, so the
+/// adapter returns bigint, not number.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt @map("last_request") @db.BigInt
+
+  @@map("rate_limit")
+}
+
+// ---- Application
+
+/// Single-row settings (id is always true).
+model Setting {
+  id        Boolean @id @default(true)
+  groupName String  @default("Sponsorship Tracker") @map("group_name")
+  currency  String  @default("USD")
+  timeZone  String  @default("America/New_York") @map("time_zone")
+
+  @@map("settings")
+}
+
+/// Extra addresses a member may send from. Added by admins only.
+model MemberAlias {
+  email     String   @id
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "member_aliases_user_idx")
+  @@map("member_aliases")
+}
+
+model Organization {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  name        String
+  nameKey     String    @map("name_key")
+  website     String    @default("")
+  domain      String?
+  notes       String    @default("")
+  status      OrgStatus @default(planned)
+  followUpOn  DateTime? @map("follow_up_on") @db.Date
+  createdById String    @map("created_by")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedById String    @map("updated_by")
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy User @relation("OrganizationCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy User @relation("OrganizationUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+
+  claims   Claim[]
+  contacts Contact[]
+  emails   Email[]
+  outreach Outreach[]
+  awards   Award[]
+
+  @@index([nameKey], map: "organizations_name_key_idx")
+  @@index([domain], map: "organizations_domain_idx")
+  @@index([status], map: "organizations_status_idx")
+  @@index([createdById], map: "organizations_created_by_idx")
+  @@index([updatedById], map: "organizations_updated_by_idx")
+  @@map("organizations")
+}
+
+model Claim {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  userId         String    @map("user_id")
+  claimedAt      DateTime  @default(now()) @map("claimed_at") @db.Timestamptz(6)
+  releasedAt     DateTime? @map("released_at") @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  // Raw SQL: at most one active claim per org (partial unique index on released_at IS NULL).
+  @@index([organizationId], map: "claims_org_idx")
+  @@index([userId], map: "claims_user_idx")
+  @@map("claims")
+}
+
+model Contact {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  name           String   @default("")
+  nameKey        String   @default("") @map("name_key")
+  email          String?
+  emailDomain    String?  @map("email_domain")
+  phone          String   @default("")
+  title          String   @default("")
+  createdById    String   @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User         @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  outreach     Outreach[]
+
+  /// Target of Outreach's composite FK (contact_id, organization_id).
+  @@unique([id, organizationId])
+  @@unique([organizationId, email], map: "contacts_org_email_idx")
+  @@index([organizationId], map: "contacts_org_idx")
+  @@index([email], map: "contacts_email_idx")
+  @@index([emailDomain], map: "contacts_email_domain_idx")
+  @@index([createdById], map: "contacts_created_by_idx")
+  @@map("contacts")
+}
+
+/// Only emails a member chose to send in.
+model Email {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  messageId      String      @unique @map("message_id")
+  source         EmailSource
+  fromAddress    String      @default("") @map("from_address")
+  toAddresses    String[]    @default([]) @map("to_addresses")
+  subject        String      @default("")
+  bodyText       String      @default("") @map("body_text")
+  sentAt         DateTime    @default(now()) @map("sent_at") @db.Timestamptz(6)
+  organizationId String?     @map("organization_id") @db.Uuid
+  submittedById  String      @map("submitted_by")
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  submittedBy  User          @relation(fields: [submittedById], references: [id], onDelete: Restrict)
+  outreach     Outreach?
+
+  @@index([organizationId, sentAt(sort: Desc)], map: "emails_org_idx")
+  @@index([submittedById], map: "emails_submitted_by_idx")
+  @@map("emails")
+}
+
+model Outreach {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  organizationId    String          @map("organization_id") @db.Uuid
+  contactId         String?         @map("contact_id") @db.Uuid
+  emailId           String?         @unique @map("email_id") @db.Uuid
+  recordedById      String          @map("recorded_by")
+  /// Name carried over from an imported spreadsheet, when it differs from the importer.
+  contactedByName   String?         @map("contacted_by_name")
+  /// Null only when an imported row had no date.
+  occurredOn        DateTime?       @map("occurred_on") @db.Date
+  channel           OutreachChannel @default(email)
+  status            OrgStatus
+  note              String          @default("")
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  /// Single-column FK here; raw SQL adds the composite (contact_id, organization_id) FK with ON DELETE SET NULL (contact_id).
+  contact      Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  email        Email?       @relation(fields: [emailId], references: [id], onDelete: SetNull)
+  recordedBy   User         @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+
+  // Raw SQL: append-only (trigger outreach_append_only).
+  @@index([organizationId, occurredOn(sort: Desc), createdAt(sort: Desc)], map: "outreach_org_idx")
+  @@index([contactId], map: "outreach_contact_idx")
+  @@index([recordedById], map: "outreach_recorded_by_idx")
+  @@map("outreach")
+}
+
+model Tier {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  name           String
+  minAmountCents BigInt   @unique @map("min_amount_cents") @db.BigInt
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  awards Award[]
+
+  // Raw SQL: unique on lower(name).
+  @@map("tiers")
+}
+
+model Award {
+  id              String     @id @default(uuid(7)) @db.Uuid
+  organizationId  String     @map("organization_id") @db.Uuid
+  kind            AwardKind
+  title           String     @default("")
+  season          String     @default("")
+  stage           AwardStage @default(proposed)
+  pledgedCents    BigInt     @default(0) @map("pledged_cents") @db.BigInt
+  inKind          String     @default("") @map("in_kind")
+  tierOverrideId  String?    @map("tier_override_id") @db.Uuid
+  applyBy         DateTime?  @map("apply_by") @db.Date
+  reportDue       DateTime?  @map("report_due") @db.Date
+  notes           String     @default("")
+  createdById     String     @map("created_by")
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedById     String     @map("updated_by")
+  updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  tierOverride Tier?        @relation(fields: [tierOverrideId], references: [id], onDelete: SetNull)
+  createdBy    User         @relation("AwardCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy    User         @relation("AwardUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+  payments     Payment[]
+
+  // Raw SQL: pledged_cents range check; trigger awards_keep_committed.
+  @@index([organizationId], map: "awards_org_idx")
+  @@index([stage, kind], map: "awards_stage_idx")
+  @@index([tierOverrideId], map: "awards_tier_idx")
+  @@index([createdById], map: "awards_created_by_idx")
+  @@index([updatedById], map: "awards_updated_by_idx")
+  @@map("awards")
+}
+
+model Payment {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  awardId      String   @map("award_id") @db.Uuid
+  /// Raw SQL: 1 to 100000000000. Trigger payments_need_commitment.
+  amountCents  BigInt   @map("amount_cents") @db.BigInt
+  /// Null only when an imported row had no date.
+  receivedOn   DateTime? @map("received_on") @db.Date
+  method       String   @default("")
+  note         String   @default("")
+  recordedById String   @map("recorded_by")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  award      Award @relation(fields: [awardId], references: [id], onDelete: Restrict)
+  recordedBy User  @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+
+  @@index([awardId], map: "payments_award_idx")
+  @@index([recordedById], map: "payments_recorded_by_idx")
+  @@map("payments")
+}
+
+/// Append-only (trigger audit_log_append_only). userId null means system (inbound mail).
+model AuditLog {
+  id       BigInt   @id @default(autoincrement()) @db.BigInt
+  at       DateTime @default(now()) @db.Timestamptz(6)
+  userId   String?  @map("user_id")
+  action   String
+  entity   String
+  entityId String   @default("") @map("entity_id")
+  detail   Json     @default("{}") @db.JsonB
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([entity, entityId], map: "audit_log_entity_idx")
+  @@index([userId], map: "audit_log_user_idx")
+  @@map("audit_log")
+}
+
+/// Live-update counter, bumped by statement triggers (raw SQL). Single row, id is always true.
+model AppVersion {
+  id      Boolean @id @default(true)
+  version BigInt  @default(0) @db.BigInt
+
+  @@map("app_version")
 }
