@@ -19,6 +19,10 @@ export async function freshDb(users: Actor[]): Promise<{ db: Db; close: () => Pr
   }
   const prisma = createPrismaClient(TEST_DATABASE_URL);
   const db = sponsorDb(prisma);
+  // Refuses a database that holds the app's grants: some local Postgres servers ignore the database
+  // name in the URL, so a "test" URL can still be the real one. The tables below are emptied.
+  const [{ n }] = await db.query<{ n: number }>(`select count(*)::int as n from "Grant"`);
+  if (n > 0) throw new Error("SPONSORS_TEST_DATABASE_URL points at a database with grants. Use an empty, disposable server.");
   // The sponsor migration creates UUID primary keys with no database default (Prisma fills them client-side),
   // but the raw SQL inserts in src/lib/sponsors do not supply an id. Give the disposable test DB a default.
   const uuidIds = await db.query<{ table_name: string }>(

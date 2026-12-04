@@ -1,9 +1,9 @@
 /** Teams, their members and groups. firestore.rules enforces the same limits; keep the two in step. */
 import { z } from "zod";
 
-export const ROLES = ["mod", "member"] as const;
+const ROLES = ["mod", "member"] as const;
 export const ROLE_LABEL = { mod: "Mod", member: "Member" } as const;
-export const MEMBER_STATUSES = ["pending", "approved", "disabled"] as const;
+const MEMBER_STATUSES = ["pending", "approved", "disabled"] as const;
 
 export const teamName = z.string().trim().min(1, "Team name is required.").max(80, "Keep this under 80 characters.");
 export const groupName = z.string().trim().min(1, "Group name is required.").max(60, "Keep this under 60 characters.");

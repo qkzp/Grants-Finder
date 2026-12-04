@@ -13,7 +13,6 @@
  *              "NATIONAL" (National Opportunities Only): grant is NATIONAL.
  * - funding  → grant.fundingCategories contains it.
  */
-import { diffCalendarDays } from "./dates";
 import {
   NATIONAL,
   type FirstProgram,
@@ -127,10 +126,6 @@ export function sortGrants(grants: GrantDTO[], sort: SortOption, today: IsoDate)
 }
 
 /** Days from `today` to `iso` (helper re-exported for UI copy). */
-export function daysFromToday(iso: IsoDate, today: IsoDate): number {
-  return diffCalendarDays(today, iso);
-}
-
 /**
  * Keyword match for the rail's search box: every whitespace-separated term must appear in the
  * grant's title, sponsor, description, programs, or eligible state names/codes (case-insensitive).

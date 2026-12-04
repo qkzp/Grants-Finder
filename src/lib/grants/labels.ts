@@ -32,13 +32,6 @@ export const STAGE_LABELS: Record<TeamStage, string> = {
   SIBLING: "Sibling Team",
 };
 
-export const STAGE_DESCRIPTIONS: Record<TeamStage, string> = {
-  ROOKIE: "Brand-new team in its first season",
-  SECOND_YEAR: "Team in its second season",
-  VETERAN: "Team with three or more seasons",
-  SIBLING: "An existing school/organization launching an additional team",
-};
-
 export const ORG_TYPE_LABELS: Record<OrgType, string> = {
   PUBLIC_CHARTER_SCHOOL: "Public / Charter School",
   PRIVATE_SCHOOL: "Private School",

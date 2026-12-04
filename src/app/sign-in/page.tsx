@@ -6,7 +6,9 @@ import { getUser } from "@/lib/session";
 
 // The session is read per request, so it streams behind Suspense (Cache Components).
 async function Gate() {
-  if (await getUser()) redirect("/");
+  // Pending and disabled accounts get their status page, not the grant list.
+  const user = await getUser();
+  if (user) redirect(user.status === "approved" ? "/" : "/pending");
   return <SignInForm mail={accountMail() !== null} />;
 }
 

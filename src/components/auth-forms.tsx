@@ -6,7 +6,11 @@ import { authClient } from "./auth-client";
 import s from "./auth-forms.module.css";
 
 const explain = (error: { status: number; message?: string }) =>
-  error.status === 429 ? "Too many tries. Wait a minute." : error.message ?? "That didn't work.";
+  error.status === 429
+    ? "Too many tries. Wait a minute."
+    : error.status >= 500
+      ? "Something went wrong on the server. Try again in a minute."
+      : error.message || "That didn't work. Check the details and try again.";
 
 /** Shared page frame for sign-in, pending and reset-password. */
 export function AuthPage({ title, children }: { title?: string; children: React.ReactNode }) {
@@ -67,12 +71,19 @@ export function SignInForm({ mail = false }: { mail?: boolean }) {
     setError("");
     setNotice("");
     setUnconfirmed("");
-    const result = creating
-      ? await authClient.signUp.email({ email, password, name: String(data.get("name")).trim() })
-      : await authClient.signIn.email(
-          { email, password },
-          confirmToken ? { headers: { "x-confirm-token": confirmToken } } : undefined,
-        );
+    let result;
+    try {
+      result = creating
+        ? await authClient.signUp.email({ email, password, name: String(data.get("name")).trim() })
+        : await authClient.signIn.email(
+            { email, password },
+            confirmToken ? { headers: { "x-confirm-token": confirmToken } } : undefined,
+          );
+    } catch {
+      setPending(false);
+      setError("Could not reach the server. Check your connection and try again.");
+      return;
+    }
     setPending(false);
     if (result.error) {
       setError(explain(result.error));
@@ -85,7 +96,9 @@ export function SignInForm({ mail = false }: { mail?: boolean }) {
       setNotice("Check your email for a confirmation link, then sign in. If you already had an account, sign in or reset your password.");
       return;
     }
-    router.push("/");
+    // New accounts are pending until an admin approves them. /pending explains that and sends approved users on to "/".
+    const status = (result.data?.user as { status?: string } | undefined)?.status;
+    router.push(status === "approved" ? "/" : "/pending");
     router.refresh();
   }
 

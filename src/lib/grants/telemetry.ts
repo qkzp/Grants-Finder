@@ -13,23 +13,6 @@ export const WARN_DAYS = 30;
 export const TELEMETRY_LEVELS = ["CRITICAL", "WARN", "NOMINAL", "STANDBY", "OFFLINE"] as const;
 export type TelemetryLevel = (typeof TELEMETRY_LEVELS)[number];
 
-export const TELEMETRY_LABELS: Record<TelemetryLevel, string> = {
-  CRITICAL: "Critical",
-  WARN: "Warn",
-  NOMINAL: "Nominal",
-  STANDBY: "Standby",
-  OFFLINE: "Offline",
-};
-
-/** Right-hand column of the telemetry key legend. */
-export const TELEMETRY_RANGES: Record<TelemetryLevel, string> = {
-  CRITICAL: `≤ ${CRITICAL_DAYS} days`,
-  WARN: `≤ ${WARN_DAYS} days`,
-  NOMINAL: "open",
-  STANDBY: "not open yet",
-  OFFLINE: "closed",
-};
-
 export function telemetryOf(grant: Pick<GrantDTO, "status" | "daysUntilDue">): TelemetryLevel {
   const status: GrantStatus = grant.status;
   if (status === "CLOSED") return "OFFLINE";

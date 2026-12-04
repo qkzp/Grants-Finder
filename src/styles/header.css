@@ -32,6 +32,15 @@ html { scroll-padding-top: calc(var(--header-h) + var(--s-2)); }
 .hd-actions { display: flex; flex: none; align-items: center; gap: var(--s-2); }
 .hd-actions .btn { white-space: nowrap; }
 .hd-add:hover { background: var(--c-bg-2); }
+.hd-account {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-2);
+}
 
 /* Title and sentence */
 .hd-profile { padding-top: var(--s-6); }
@@ -114,6 +123,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--s-2)); }
   .hd-mark { width: 24px; height: 24px; }
   .hd-actions { gap: var(--s-1); }
   .hd-actions .btn { padding-inline: 8px; font-size: 14px; }
+  .hd-account { display: none; }
 
   .hd-profile { padding-top: var(--s-4); }
   .hd-sentence { margin-top: var(--s-3); }
@@ -132,4 +142,18 @@ html { scroll-padding-top: calc(var(--header-h) + var(--s-2)); }
   .hd-wordmark { gap: 6px; font-size: 14px; }
   .hd-mark { width: 20px; height: 20px; }
   .hd-actions .btn { padding-inline: 6px; font-size: 13px; }
+}
+
+/* Sign-in band above the grant list (signed-out visitors only). */
+.hd-band { border-bottom: 1px solid var(--c-line); background: var(--c-bg-2); }
+.hd-band-inner { display: flex; align-items: center; min-height: 44px; }
+.hd-band-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

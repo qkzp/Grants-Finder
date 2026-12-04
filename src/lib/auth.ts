@@ -6,7 +6,7 @@ import { verifyJWT } from "better-auth/crypto";
 import { nextCookies } from "better-auth/next-js";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { getPrisma } from "@/lib/prisma";
-import { accountMail, sendAccountMail, type AccountMail } from "./auth-mail";
+import { accountMail, accountMailOffReason, sendAccountMail, type AccountMail } from "./auth-mail";
 import { hasAdmin } from "./auth-setup";
 
 /** Sessions older than this are refused, even when better-auth still considers them valid. */
@@ -184,6 +184,11 @@ function mailOptions(prisma: PrismaClient, mail: AccountMail) {
 
 export function createAuth(prisma: PrismaClient) {
   const mail = accountMail();
+  // Once per process (createAuth is cached). Without this, "Forgot your password?" just answers
+  // "Reset password isn't enabled" and nothing shows why in the server log.
+  if (!mail) {
+    console.warn(`[auth] Account email is off (${accountMailOffReason()}): password reset is disabled and new accounts are not asked to confirm their address.`);
+  }
   const extra = mail ? mailOptions(prisma, mail) : undefined;
   return betterAuth({
     secret: secret(),

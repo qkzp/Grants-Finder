@@ -1,12 +1,50 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { authClient } from "@/components/auth-client";
 import { Button } from "@/components/shadcn/button";
 
 export interface SiteHeaderProps {
   shortlistCount: number;
   onOpenShortlist: () => void;
   onSubmitGrant: () => void;
+}
+
+/** "Sign in" when signed out, the account name and "Sign out" when signed in. */
+function AccountControls() {
+  const router = useRouter();
+  const { data } = authClient.useSession();
+  const [signingOut, setSigningOut] = useState(false);
+  const user = data?.user;
+
+  // Still loading counts as signed out, so the server HTML and the first client render match.
+  if (!user) {
+    return (
+      <Link href="/sign-in" className="btn btn-secondary">
+        Sign in
+      </Link>
+    );
+  }
+
+  async function signOut() {
+    setSigningOut(true);
+    await authClient.signOut();
+    setSigningOut(false);
+    router.refresh();
+  }
+
+  return (
+    <>
+      <span className="hd-account" title={user.email}>
+        {user.name || user.email}
+      </span>
+      <Button variant="secondary" disabled={signingOut} onClick={signOut}>
+        Sign out
+      </Button>
+    </>
+  );
 }
 
 export function SiteHeader({ shortlistCount, onOpenShortlist, onSubmitGrant }: SiteHeaderProps) {
@@ -28,6 +66,7 @@ export function SiteHeader({ shortlistCount, onOpenShortlist, onSubmitGrant }: S
           <Button variant="secondary" aria-haspopup="dialog" data-focus-fallback onClick={onOpenShortlist}>
             Shortlist <span className="num">({shortlistCount})</span>
           </Button>
+          <AccountControls />
         </div>
       </div>
     </header>

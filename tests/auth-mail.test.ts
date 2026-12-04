@@ -96,6 +96,10 @@ describe("account email", { skip: TEST_DB ? false : "TEST_DATABASE_URL is not se
     mock.method(console, "warn", (...a: unknown[]) => void logged.push(a.map(String).join(" ")));
     mock.method(console, "error", (...a: unknown[]) => void logged.push(a.map(String).join(" ")));
     prisma = createPrismaClient(TEST_DB);
+    // Refuses a database that holds the app's grants. Some local Postgres servers ignore the database
+    // name in the URL, so a "test" URL can still be the real one. This test empties every table.
+    const [{ n }] = await sql<{ n: number }>(prisma, `select count(*)::int as n from "Grant"`);
+    if (n > 0) throw new Error("TEST_DATABASE_URL points at a database with grants. Use an empty, disposable server.");
     // Disposable test database, as in tests/sponsors/helpers.ts: start from empty tables, because
     // these tests need "no approved admin yet" and fixed fixtures.
     const tables = await sql<{ tablename: string }>(prisma, `select tablename from pg_tables where schemaname = 'public' and tablename <> '_prisma_migrations'`);

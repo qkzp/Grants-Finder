@@ -146,16 +146,3 @@ export function profileOf(query: GrantQuery): TeamProfile {
   return { program, stage, orgType, location, funding };
 }
 
-export function isProfileEmpty(profile: TeamProfile): boolean {
-  return !profile.program && !profile.stage && !profile.orgType && !profile.location && !profile.funding;
-}
-
-export function profilesEqual(a: TeamProfile, b: TeamProfile): boolean {
-  return (
-    a.program === b.program &&
-    a.stage === b.stage &&
-    a.orgType === b.orgType &&
-    a.location === b.location &&
-    a.funding === b.funding
-  );
-}

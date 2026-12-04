@@ -41,7 +41,4 @@ function RadioGroupItem({
   )
 }
 
-/** Unstyled item, for text-style segmented controls. */
-const RadioGroupItemRoot = RadioGroupPrimitive.Item
-
-export { RadioGroup, RadioGroupItem, RadioGroupItemRoot }
+export { RadioGroup, RadioGroupItem }

@@ -4,15 +4,6 @@ import { advisoryLock, type Db, type Queryable } from "./db";
 import { UserError } from "./errors";
 import { normalizeEmail } from "./match";
 
-export function setupCode(): string | null {
-  const code = process.env.ADMIN_SETUP_CODE ?? (process.env.NODE_ENV === "production" ? "" : "local-setup-code");
-  return code.length >= 12 ? code : null;
-}
-
-export async function hasAdmin(db: Db) {
-  return (await db.query(`select 1 from "user" where role = 'admin' and status = 'approved' limit 1`)).length > 0;
-}
-
 /** Serializes member changes and re-reads the caller, so two admins cannot remove each other at once. */
 async function lockAsAdmin(q: Queryable, actor: Actor) {
   await advisoryLock(q, 727276);

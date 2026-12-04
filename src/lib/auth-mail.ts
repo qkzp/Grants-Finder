@@ -26,6 +26,14 @@ export function accountMail(): AccountMail | null {
   return null;
 }
 
+/** Names the settings that are missing, never their values. Used for the log line when account email is off. */
+export function accountMailOffReason(): string {
+  const missing = ["RESEND_API_KEY", "ACCOUNT_EMAIL_FROM"].filter((name) => !process.env[name]?.trim());
+  if (missing.length === 2) return "RESEND_API_KEY and ACCOUNT_EMAIL_FROM are not set";
+  if (missing.length === 1) return `${missing[0]} is not set`;
+  return "BETTER_AUTH_URL is missing or not a web address";
+}
+
 // No names or group names in the text: anyone can type any address into the sign-up form,
 // so nothing they typed may end up in a message.
 const MESSAGES = {

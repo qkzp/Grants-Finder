@@ -25,7 +25,7 @@ export const STAGE_LABEL = { proposed: "Asked, waiting", committed: "Committed",
 export const KINDS = ["sponsorship", "grant"] as const;
 export const KIND_LABEL = { sponsorship: "Sponsorship", grant: "Grant" } as const;
 
-export const MAX_CENTS = 100_000_000_000;
+const MAX_CENTS = 100_000_000_000;
 
 const text = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters.`);
 const required = (label: string, max: number) => text(max).min(1, `${label} is required.`);
