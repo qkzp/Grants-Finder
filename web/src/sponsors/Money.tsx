@@ -2,7 +2,7 @@ import { todayInNewYork } from "@core/grants/dates";
 import { useState, type FormEvent } from "react";
 import { ErrorNote, useAction } from "../ui/action";
 import { Modal } from "../ui/Modal";
-import { addAward, addPayment, deleteAward, removePayment, saveAward, useRows, type Me } from "./data";
+import { addAward, addPayment, deleteAward, inTeam, removePayment, saveAward, useRows, type Me } from "./data";
 import { downloadCsv } from "./export";
 import {
   KINDS,
@@ -19,8 +19,8 @@ import {
 const received = (a: Award) => a.payments.reduce((sum, p) => sum + p.amountCents, 0);
 
 export function Money({ me }: { me: Me }) {
-  const awards = useRows<Award>("awards");
-  const companies = useRows<Company>("companies", { field: "name" });
+  const awards = useRows<Award>(inTeam(me, "awards"));
+  const companies = useRows<Company>(inTeam(me, "companies"), { field: "name" });
   const [editing, setEditing] = useState<string | "new" | null>(null);
 
   const rows = awards.rows ?? [];
@@ -118,9 +118,9 @@ function AwardForm({ me, companies, award, onDone }: { me: Me; companies: Compan
       <ErrorNote message={action.error} />
       <div className="row">
         <button className="primary" disabled={action.busy}>{award ? "Save changes" : "Add"}</button>
-        {award && me.isAdmin && award.payments.length === 0 && (
+        {award && me.isMod && award.payments.length === 0 && (
           <button type="button" className="danger"
-            onClick={async () => confirm("Delete this entry?") && (await action.run(() => deleteAward(award.id))) && onDone()}>
+            onClick={async () => confirm("Delete this entry?") && (await action.run(() => deleteAward(me, award.id))) && onDone()}>
             Delete
           </button>
         )}
@@ -138,8 +138,8 @@ function Payments({ me, award }: { me: Me; award: Award }) {
       <ul className="plain">
         {award.payments.map((p, i) => (
           <li key={i}>
-            {p.receivedOn} · {dollars(p.amountCents)} {p.method}
-            {me.isAdmin && (
+            {p.receivedOn || "Date unknown"} · {dollars(p.amountCents)} {p.method}
+            {me.isMod && (
               <button className="danger"
                 onClick={() => confirm("Remove this payment?") && action.run(() => removePayment(me, award.id, award.payments.filter((_, j) => j !== i)))}>
                 Remove

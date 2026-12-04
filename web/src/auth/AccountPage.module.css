@@ -1,0 +1,10 @@
+.page { max-width: 400px; margin: 0 auto; overflow-wrap: anywhere; }
+.form { display: grid; gap: 12px; }
+.form p { margin: 0; }
+/* Below 16px, iOS zooms the page when a field is focused. */
+.form input { font-size: 1rem; }
+.google { display: grid; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--c-line); }
+.switch { width: 100%; }
+button.text { border-color: transparent; color: var(--c-accent); justify-self: start; padding-inline: 0; }
+button.text:hover { background: none; text-decoration: underline; }
+.link { display: inline-flex; align-items: center; min-height: 44px; }

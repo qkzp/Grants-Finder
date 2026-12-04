@@ -4,7 +4,8 @@
  *
  *   ?program=FTC&stage=ROOKIE&org=PUBLIC_CHARTER_SCHOOL&location=DE&funding=DIRECT_CASH&sort=amount&closed=1
  *
- * Defaults (sort=due, closed off, unset filters) are omitted when serializing so URLs stay short.
+ * Defaults (sort=due, closed grants shown, unset filters) are omitted when serializing so URLs stay short.
+ * Hiding closed grants is the only closed-related value written to the URL: closed=0.
  */
 import { STATE_CODES } from "./labels";
 import {
@@ -31,7 +32,8 @@ export const QUERY_KEYS = {
   payFirstOnly: "payfirst",
 } as const;
 
-export const DEFAULT_QUERY: GrantQuery = { sort: DEFAULT_SORT, showClosed: false, payFirstOnly: false };
+/** Closed grants are included unless a visitor unchecks "Show closed grants" (URL closed=0). */
+export const DEFAULT_QUERY: GrantQuery = { sort: DEFAULT_SORT, showClosed: true, payFirstOnly: false };
 
 /** Longest keyword accepted (longer input is truncated). */
 export const MAX_SEARCH_LENGTH = 80;
@@ -98,10 +100,11 @@ export function parseGrantQuery(source: ParamSource): ParsedGrantQuery {
   }
 
   const rawClosed = read(source, QUERY_KEYS.showClosed)?.toLowerCase();
-  let showClosed = false;
+  let showClosed = DEFAULT_QUERY.showClosed;
   if (rawClosed !== undefined) {
     if (rawClosed === "1" || rawClosed === "true") showClosed = true;
-    else if (rawClosed !== "0" && rawClosed !== "false") invalid.push(QUERY_KEYS.showClosed);
+    else if (rawClosed === "0" || rawClosed === "false") showClosed = false;
+    else invalid.push(QUERY_KEYS.showClosed);
   }
 
   const rawPayFirst = read(source, QUERY_KEYS.payFirstOnly)?.toLowerCase();
@@ -132,7 +135,7 @@ export function serializeGrantQuery(query: GrantQuery): URLSearchParams {
   if (query.location) params.set(QUERY_KEYS.location, query.location);
   if (query.funding) params.set(QUERY_KEYS.funding, query.funding);
   if (query.sort !== DEFAULT_SORT) params.set(QUERY_KEYS.sort, query.sort);
-  if (query.showClosed) params.set(QUERY_KEYS.showClosed, "1");
+  if (!query.showClosed) params.set(QUERY_KEYS.showClosed, "0");
   if (query.payFirstOnly) params.set(QUERY_KEYS.payFirstOnly, "1");
   if (query.search) params.set(QUERY_KEYS.search, query.search);
   return params;

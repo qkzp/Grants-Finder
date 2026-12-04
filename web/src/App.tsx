@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import styles from "./App.module.css";
-import { signInWithGoogle, signOutNow } from "./firebase";
+import { AccountPage } from "./auth/AccountPage";
+import { signOutNow } from "./firebase";
 import { GrantFinder } from "./grants/GrantFinder";
 import { useSession } from "./session";
-import { SponsorTracker } from "./sponsors/SponsorTracker";
-import { ErrorNote, useAction } from "./ui/action";
+import { TeamsArea } from "./teams/TeamsArea";
 
 /** Hash routing: GitHub Pages has no server to rewrite deep links. */
 function useRoute(): string {
@@ -20,8 +20,10 @@ function useRoute(): string {
 export function App() {
   const route = useRoute();
   const session = useSession();
-  const sponsors = route.startsWith("sponsors");
-  const signIn = useAction();
+  const [section] = route.split("/");
+  const signedIn = session.state === "signed-in" || session.state === "unverified";
+  // "off" means Firebase is not configured yet: the sign-in screen explains that, so the link still goes there.
+  const notSignedIn = session.state === "off" || session.state === "signed-out";
 
   return (
     <>
@@ -33,17 +35,21 @@ export function App() {
           FIRST Grant Finder
         </a>
         <nav className={styles.nav} aria-label="Sections">
-          <a href="#/" aria-current={sponsors ? undefined : "page"}>Grants</a>
-          <a href="#/sponsors" aria-current={sponsors ? "page" : undefined}>Sponsors</a>
+          <a href="#/" aria-current={section === "teams" || section === "account" ? undefined : "page"}>Grants</a>
+          <a href="#/teams" aria-current={section === "teams" ? "page" : undefined}>Teams</a>
         </nav>
-        {session.state === "signed-out" && (
-          <button onClick={() => signIn.run(signInWithGoogle)} disabled={signIn.busy}>Sign in with Google</button>
-        )}
-        {session.state === "signed-in" && <button onClick={() => signOutNow()}>Sign out</button>}
+        {notSignedIn && section !== "account" && <a className={styles.signIn} href="#/account">Sign in</a>}
+        {signedIn && <button onClick={() => signOutNow()}>Sign out</button>}
       </header>
       <main className={styles.main}>
-        <ErrorNote message={signIn.error} />
-        {sponsors ? <SponsorTracker session={session} route={route} /> : <GrantFinder session={session} />}
+        {section === "account" ? <AccountPage session={session} />
+          : section === "teams" ? <TeamsArea session={session} route={route} />
+          : (
+            <>
+              {notSignedIn && <p className={styles.prompt}><a href="#/account">Sign in to join or create a team.</a></p>}
+              <GrantFinder session={session} />
+            </>
+          )}
       </main>
     </>
   );

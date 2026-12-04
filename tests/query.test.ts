@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { sortGrants } from "../src/lib/grants/match";
-import { parseGrantQuery, serializeGrantQuery } from "../src/lib/grants/query-params";
+import { DEFAULT_QUERY, parseGrantQuery, serializeGrantQuery } from "../src/lib/grants/query-params";
 import type { GrantDTO } from "../src/lib/grants/types";
 
 describe("URL search params", () => {
@@ -21,11 +21,26 @@ describe("URL search params", () => {
       payFirstOnly: true,
       search: "deere",
     });
+    // closed=1 is the default (closed grants shown), so it is not written back.
     assert.equal(
       serializeGrantQuery(query).toString(),
-      "program=FTC&stage=ROOKIE&org=PUBLIC_CHARTER_SCHOOL&location=DE&funding=DIRECT_CASH&sort=amount&closed=1&payfirst=1&q=deere",
+      "program=FTC&stage=ROOKIE&org=PUBLIC_CHARTER_SCHOOL&location=DE&funding=DIRECT_CASH&sort=amount&payfirst=1&q=deere",
     );
-    assert.equal(serializeGrantQuery({ sort: "due", showClosed: false, payFirstOnly: false }).toString(), "");
+    assert.equal(serializeGrantQuery({ sort: "due", showClosed: true, payFirstOnly: false }).toString(), "");
+  });
+
+  it("shows closed grants by default, and closed=0 hides them", () => {
+    assert.equal(parseGrantQuery(new URLSearchParams("")).query.showClosed, true);
+    assert.equal(parseGrantQuery(new URLSearchParams("closed=1")).query.showClosed, true);
+    assert.equal(parseGrantQuery(new URLSearchParams("closed=0")).query.showClosed, false);
+    assert.equal(parseGrantQuery(new URLSearchParams("closed=false")).query.showClosed, false);
+  });
+
+  it("writes closed=0 only when closed grants are hidden", () => {
+    assert.equal(serializeGrantQuery({ sort: "due", showClosed: false, payFirstOnly: false }).toString(), "closed=0");
+    assert.equal(serializeGrantQuery(DEFAULT_QUERY).toString(), "");
+    const hidden = parseGrantQuery(new URLSearchParams("closed=0&sort=amount")).query;
+    assert.equal(serializeGrantQuery(hidden).toString(), "sort=amount&closed=0");
   });
 
   it("accepts National Opportunities Only and D.C.", () => {
@@ -36,7 +51,7 @@ describe("URL search params", () => {
   it("ignores and reports unknown values", () => {
     const { query, invalid } = parseGrantQuery(new URLSearchParams("program=VEX&location=ZZ&sort=random&closed=maybe"));
     assert.deepEqual(invalid.sort(), ["closed", "location", "program", "sort"]);
-    assert.deepEqual(query, { sort: "due", showClosed: false, payFirstOnly: false });
+    assert.deepEqual(query, { sort: "due", showClosed: true, payFirstOnly: false });
   });
 
   it("reads Next.js-style record params", () => {

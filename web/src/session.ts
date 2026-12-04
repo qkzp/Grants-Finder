@@ -1,56 +1,72 @@
 import { onAuthStateChanged, type User } from "firebase/auth";
-import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { doc, getDoc } from "firebase/firestore";
+import { useCallback, useEffect, useState } from "react";
 import { auth, db } from "./firebase";
-import { memberSchema, type Member } from "./sponsors/schemas";
+
+/** Who is signed in. Team roles are separate: see teams/data.ts. */
+export interface Account {
+  uid: string;
+  name: string;
+  email: string;
+}
 
 export type Session =
   | { state: "off" } // Firebase not configured
   | { state: "loading" }
   | { state: "signed-out" }
+  /** An email account that has not clicked its link yet. `refresh` answers whether it now has. */
+  | { state: "unverified"; user: User; refresh: () => Promise<boolean> }
   | { state: "error"; message: string }
-  | { state: "signed-in"; user: User; member: Member };
+  /** isSiteAdmin: may approve community grant submissions. */
+  | { state: "signed-in"; account: Account; isSiteAdmin: boolean };
 
-/** Signed-in Google user plus their membership document, which an admin controls. */
 export function useSession(): Session {
+  const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session>(auth ? { state: "loading" } : { state: "off" });
+  const [checks, setChecks] = useState(0);
+
+  const refresh = useCallback(async () => {
+    const current = auth?.currentUser;
+    if (!current) return false;
+    await current.reload();
+    if (!current.emailVerified) return false;
+    // The database rules read the token, which still says unverified until it is renewed.
+    await current.getIdToken(true);
+    setChecks((n) => n + 1);
+    return true;
+  }, []);
 
   useEffect(() => {
     if (!auth) return;
-    let stopMember: (() => void) | undefined;
-    const stopAuth = onAuthStateChanged(auth, (user) => {
-      stopMember?.();
-      stopMember = undefined;
-      if (!user) return setSession({ state: "signed-out" });
-      setSession({ state: "loading" });
-      const ref = doc(db(), "users", user.uid);
-      const fail = (error: Error) => setSession({ state: "error", message: error.message });
-      stopMember = onSnapshot(
-        ref,
-        (snap) => {
-          if (!snap.exists()) {
-            // First sign-in: ask to join. Rules only allow a pending member to be created.
-            setDoc(ref, {
-              name: (user.displayName || user.email || "Member").slice(0, 100),
-              email: user.email ?? "",
-              role: "member",
-              status: "pending",
-              createdAt: serverTimestamp(),
-            }).catch(fail);
-            return;
-          }
-          const parsed = memberSchema.safeParse(snap.data());
-          if (!parsed.success) return setSession({ state: "error", message: "Your member record is malformed." });
-          setSession({ state: "signed-in", user, member: parsed.data });
-        },
-        fail,
-      );
+    return onAuthStateChanged(auth, (next) => {
+      setUser(next);
+      if (!next) setSession({ state: "signed-out" });
     });
-    return () => {
-      stopMember?.();
-      stopAuth();
-    };
   }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    if (!user.emailVerified) return setSession({ state: "unverified", user, refresh });
+    let current = true;
+    setSession({ state: "loading" });
+    const account: Account = {
+      uid: user.uid,
+      name: (user.displayName || user.email || "Member").slice(0, 100),
+      email: user.email ?? "",
+    };
+    // A token issued before the link was clicked still says unverified, and the rules go by the token.
+    const readAdmin = async () => {
+      if (!(await user.getIdTokenResult()).claims.email_verified) await user.getIdToken(true);
+      return getDoc(doc(db(), "admins", user.uid));
+    };
+    readAdmin().then(
+      (snap) => current && setSession({ state: "signed-in", account, isSiteAdmin: snap.exists() }),
+      (error: Error) => current && setSession({ state: "error", message: error.message }),
+    );
+    return () => {
+      current = false;
+    };
+  }, [user, checks, refresh]);
 
   return session;
 }

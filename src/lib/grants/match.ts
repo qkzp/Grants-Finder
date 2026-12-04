@@ -61,7 +61,7 @@ export function matchesProfile(grant: MatchableGrant, profile: TeamProfile): boo
 }
 
 // ---------------------------------------------------------------------------------------------
-// Sorting. Closed grants (only present when "Show Past / Closed Grants" is on) always sort last.
+// Sorting. Closed grants (included by default; hidden when "Show closed grants" is off) always sort last.
 // ---------------------------------------------------------------------------------------------
 
 const NO_DUE_DATE_ORDER: Record<GrantStatus, number> = {

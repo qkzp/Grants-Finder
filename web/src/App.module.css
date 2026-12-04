@@ -28,4 +28,8 @@
   font-weight: 600;
 }
 .nav a[aria-current="page"] { background: var(--c-accent-soft); color: var(--c-accent); }
+.signIn { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.prompt { display: flex; align-items: center; min-height: 44px; margin: 16px 0 0; padding: 0 14px; border-radius: var(--r); background: var(--c-accent-soft); }
+.prompt a { font-weight: 600; text-decoration: none; }
+.prompt a:hover { text-decoration: underline; }
 .main { max-width: 1040px; margin: 0 auto; padding: 0 16px 72px; }

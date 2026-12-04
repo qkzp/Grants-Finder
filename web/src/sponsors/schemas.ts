@@ -31,14 +31,6 @@ const text = (max: number) => z.string().trim().max(max, `Keep this under ${max}
 const required = (label: string, max: number) => text(max).min(1, `${label} is required.`);
 const day = z.union([z.literal(""), z.iso.date("Use a real date.")]);
 
-export const memberSchema = z.object({
-  name: z.string(),
-  email: z.string(),
-  role: z.enum(["admin", "member"]),
-  status: z.enum(["pending", "approved", "disabled"]),
-});
-export type Member = z.infer<typeof memberSchema>;
-
 export const companyInput = z.object({
   name: required("Company name", 200),
   website: text(500),
@@ -105,6 +97,6 @@ export function nameKey(name: string): string {
 
 /** One CSV cell, with spreadsheet formula injection neutralised. */
 export function csvCell(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  const safe = /^[=+\-@\t\r\n]/.test(value) ? `'${value}` : value;
   return `"${safe.replace(/"/g, '""')}"`;
 }

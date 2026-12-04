@@ -33,5 +33,6 @@ export function parseSubmission(data: unknown): GrantSubmission | null {
 
 export function fromSubmission(id: string, s: GrantSubmission, today: IsoDate): GrantDTO {
   const { submitterName, submitterEmail, website, sourceUrl, ...rest } = s;
-  return toGrant(id, { ...rest, sourceUrl: sourceUrl ?? s.applicationUrl }, today, null, true);
+  // Prefixed so a submitted id can never collide with a curated one.
+  return toGrant(`community-${id}`, { ...rest, sourceUrl: sourceUrl ?? s.applicationUrl }, today, null, true);
 }

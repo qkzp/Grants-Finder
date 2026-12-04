@@ -2,7 +2,7 @@ import { todayInNewYork } from "@core/grants/dates";
 import { useState, type FormEvent } from "react";
 import { ErrorNote, useAction } from "../ui/action";
 import { Modal } from "../ui/Modal";
-import { addCompany, deleteCompany, logOutreach, saveCompany, setClaim, useRows, type Me } from "./data";
+import { addCompany, deleteCompany, inTeam, logOutreach, saveCompany, setClaim, useRows, type Me } from "./data";
 import { downloadCsv } from "./export";
 import {
   CHANNELS,
@@ -44,7 +44,7 @@ const readCompany = (form: FormData) =>
   Object.fromEntries(Object.keys(EMPTY).map((key) => [key, String(form.get(key) ?? "")])) as CompanyInput;
 
 export function Companies({ me }: { me: Me }) {
-  const { rows, error } = useRows<Company>("companies", { field: "name" });
+  const { rows, error } = useRows<Company>(inTeam(me, "companies"), { field: "name" });
   const [adding, setAdding] = useState(false);
   const [filter, setFilter] = useState("");
   const [mine, setMine] = useState(false);
@@ -71,7 +71,7 @@ export function Companies({ me }: { me: Me }) {
       <ErrorNote message={error} />
       {due.length > 0 && (
         <p><strong>Follow up now:</strong>{" "}
-          {due.map((c, i) => <span key={c.id}>{i > 0 && ", "}<a href={`#/sponsors/companies/${c.id}`}>{c.name}</a></span>)}
+          {due.map((c, i) => <span key={c.id}>{i > 0 && ", "}<a href={`#/teams/${me.teamId}/companies/${c.id}`}>{c.name}</a></span>)}
         </p>
       )}
       <div className="row">
@@ -86,11 +86,13 @@ export function Companies({ me }: { me: Me }) {
       </div>
       <label>Find<input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} /></label>
       {rows === null && !error && <p className="muted">Loading…</p>}
-      {rows?.length === 0 && <p>No companies yet.</p>}
+      {rows?.length === 0 && (
+        <p>No companies yet.{me.isMod && <> Add one, or <a href={`#/teams/${me.teamId}/import`}>import a spreadsheet</a>.</>}</p>
+      )}
       <ul className="plain">
         {visible.map((c) => (
           <li key={c.id}>
-            <a href={`#/sponsors/companies/${c.id}`}><strong>{c.name}</strong></a>
+            <a href={`#/teams/${me.teamId}/companies/${c.id}`}><strong>{c.name}</strong></a>
             <div className="muted">
               {STATUS_LABEL[c.status]}
               {c.claimedByName && ` · ${c.claimedByName} is handling it`}
@@ -112,8 +114,8 @@ export function Companies({ me }: { me: Me }) {
 }
 
 export function CompanyDetail({ me, id }: { me: Me; id: string }) {
-  const { rows, error } = useRows<Company>("companies");
-  const history = useRows<Outreach>(`companies/${id}/outreach`, { field: "occurredOn", direction: "desc" });
+  const { rows, error } = useRows<Company>(inTeam(me, "companies"));
+  const history = useRows<Outreach>(inTeam(me, "companies", id, "outreach"), { field: "occurredOn", direction: "desc" });
   const save = useAction();
   const log = useAction();
   const [saved, setSaved] = useState(false);
@@ -121,16 +123,16 @@ export function CompanyDetail({ me, id }: { me: Me; id: string }) {
   if (error) return <ErrorNote message={error} />;
   if (!rows) return <p className="muted">Loading…</p>;
   const company = rows.find((c) => c.id === id);
-  if (!company) return <p>That company is no longer on the list. <a href="#/sponsors">Back to companies</a></p>;
+  if (!company) return <p>That company is no longer on the list. <a href={`#/teams/${me.teamId}/companies`}>Back to companies</a></p>;
 
   return (
     <>
-      <p><a href="#/sponsors/companies">Back to companies</a></p>
+      <p><a href={`#/teams/${me.teamId}/companies`}>Back to companies</a></p>
       <h2>{company.name}</h2>
       <div className="row">
         <span>{company.claimedByName ? `${company.claimedByName} is handling this.` : "Nobody has claimed this."}</span>
         {!company.claimedBy && <button onClick={() => save.run(() => setClaim(me, id, true))}>Claim it</button>}
-        {company.claimedBy && (company.claimedBy === me.uid || me.isAdmin) && (
+        {company.claimedBy && (company.claimedBy === me.uid || me.isMod) && (
           <button onClick={() => save.run(() => setClaim(me, id, false))}>Release claim</button>
         )}
       </div>
@@ -180,10 +182,10 @@ export function CompanyDetail({ me, id }: { me: Me; id: string }) {
           </li>
         ))}
       </ul>
-      {me.isAdmin && (
+      {me.isMod && (
         <p><button className="danger" onClick={async () => {
           if (!confirm(`Delete ${company.name}? This cannot be undone.`)) return;
-          if (await save.run(() => deleteCompany(id))) location.hash = "#/sponsors/companies";
+          if (await save.run(() => deleteCompany(me, id))) location.hash = `#/teams/${me.teamId}/companies`;
         }}>Delete company</button></p>
       )}
     </>

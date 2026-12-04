@@ -230,7 +230,7 @@ export function ProfileBar({
   const org = orgType ? ORG_WORDS[orgType] : null;
   const national = location === NATIONAL;
   /** Filters in use among those tucked behind "More filters" on phones. */
-  const moreCount = [funding, query.sort !== DEFAULT_SORT, query.payFirstOnly, query.showClosed].filter(Boolean).length;
+  const moreCount = [funding, query.sort !== DEFAULT_SORT, query.payFirstOnly, !query.showClosed].filter(Boolean).length;
 
   return (
     <div className="hd-profile container">

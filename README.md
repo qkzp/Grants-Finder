@@ -1,5 +1,7 @@
 # FIRST Grant Finder
 
+**Website:** <https://qkzp.github.io/Grants-Finder/> (the website version is in [web/](web/README.md))
+
 A grant & sponsorship finder built for **FIRST Robotics teams** — FLL Explore, FLL Challenge, FTC, and FRC.
 Teams enter their FIRST profile (program, team stage, organization type, state, funding need) and get the
 grants they are actually eligible for, with:
@@ -19,16 +21,7 @@ Everything runs on free tiers: Next.js on Vercel, PostgreSQL on Neon, and no pai
 
 ---
 
-## Tech stack
 
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js 16 (App Router) + React 19 + TypeScript |
-| Database | PostgreSQL (Neon free tier), one `DATABASE_URL` |
-| ORM | Prisma ORM 7 (`prisma-client` generator + `@prisma/adapter-pg`) |
-| Validation | zod 4 (one schema shared by the form and the API) |
-| Styling | shadcn/ui (Radix) on Tailwind CSS 4 without preflight, themed by global CSS + CSS Modules |
-| Animation | Motion (`motion/react`), honoring reduced-motion |
 
 ## Project layout
 

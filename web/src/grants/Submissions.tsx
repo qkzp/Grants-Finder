@@ -18,14 +18,13 @@ import { parseSubmission } from "./data";
 export function Submissions({ session }: { session: Session }) {
   const [adding, setAdding] = useState(false);
   if (session.state === "off") return null;
-  if (session.state !== "signed-in") return <p className="muted">Sign in with Google to submit a grant.</p>;
-  const isAdmin = session.member.role === "admin" && session.member.status === "approved";
+  if (session.state !== "signed-in") return <p className="muted"><a href="#/account">Sign in</a> to submit a grant.</p>;
   return (
     <>
       <p><button onClick={() => setAdding(true)}>Submit a grant</button></p>
-      {isAdmin && <Queue />}
+      {session.isSiteAdmin && <Queue />}
       <Modal open={adding} onClose={() => setAdding(false)} title="Submit a grant">
-        <SubmitForm uid={session.user.uid} />
+        <SubmitForm uid={session.account.uid} />
       </Modal>
     </>
   );
@@ -130,6 +129,33 @@ function SubmitForm({ uid }: { uid: string }) {
   );
 }
 
+/** Every other field that approving will publish. */
+function Details({ grant }: { grant: NonNullable<ReturnType<typeof parseSubmission>> }) {
+  const named = (values: string[], labels: Record<string, string>) => values.map((v) => labels[v] ?? v).join(", ");
+  const link = (url: string) => <a href={url} target="_blank" rel="noreferrer">{url}</a>;
+  const rows: [string, string][] = [
+    ["Amounts", [grant.amountMin, grant.amountMax].map((n) => n ?? "none").join(" to ")],
+    ["Opens", grant.openDate ?? "not given"],
+    ["Due", grant.dueDate ?? "not given"],
+    ["Runs", grant.frequency.toLowerCase()],
+    ["Programs", named(grant.eligiblePrograms, PROGRAM_LABELS)],
+    ["Team stages", named(grant.eligibleTeamStages, STAGE_LABELS)],
+    ["Organization types", named(grant.eligibleOrgTypes, ORG_TYPE_LABELS)],
+    ["States", grant.eligibleStates.join(", ")],
+    ["Funding", named(grant.fundingCategories, FUNDING_LABELS)],
+    ["Needs nonprofit", grant.requiresNonprofit ? "yes" : "no"],
+    ["Who qualifies", grant.qualifications.join("; ") || "not given"],
+    ["Pays for", grant.allowedUses.join("; ") || "not given"],
+  ];
+  return (
+    <>
+      {rows.map(([label, value]) => <div key={label}><strong>{label}:</strong> {value}</div>)}
+      <div><strong>Apply:</strong> {link(grant.applicationUrl)}</div>
+      <div><strong>Source:</strong> {link(grant.sourceUrl ?? grant.applicationUrl)}</div>
+    </>
+  );
+}
+
 function Queue() {
   const [pending, setPending] = useState<{ id: string; data: unknown }[]>([]);
   const action = useAction();
@@ -154,7 +180,7 @@ function Queue() {
                 <>
                   <strong>{grant.title}</strong> · {grant.organization} · {grant.amountDisplay}
                   <p>{grant.description}</p>
-                  <p><a href={grant.applicationUrl} target="_blank" rel="noreferrer">{grant.applicationUrl}</a></p>
+                  <Details grant={grant} />
                 </>
               ) : (
                 <p className="error">This submission is malformed and cannot be approved.</p>
