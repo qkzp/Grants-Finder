@@ -28,6 +28,7 @@ enum FirstProgram {
   FLL_CHALLENGE
   FTC
   FRC
+  VEX
 }
 
 enum OrgType {

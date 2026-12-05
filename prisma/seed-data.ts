@@ -6,6 +6,7 @@
 import type { SeedGrant } from "../src/lib/grants/types";
 import { verifiedExpansionGrants } from "./verified-grants";
 import { verifiedBatch2Grants } from "./verified-grants-2";
+import { verifiedBatch3Grants } from "./verified-grants-3";
 
 export const seedGrants: SeedGrant[] = [
   // ---------------------------------------------------------------------------
@@ -667,6 +668,7 @@ export const seedGrants: SeedGrant[] = [
     lastVerifiedAt: "2026-11-29",
   },
   ...verifiedExpansionGrants,
+  ...verifiedBatch3Grants,
   ...verifiedBatch2Grants,
   {
     seedKey: "pitsco-quarterly-team-grant",

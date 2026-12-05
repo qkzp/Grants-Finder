@@ -1,0 +1,1 @@
+ALTER TYPE "FirstProgram" ADD VALUE 'VEX';

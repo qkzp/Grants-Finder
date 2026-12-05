@@ -15,6 +15,7 @@ export const PROGRAM_LABELS: Record<FirstProgram, string> = {
   FLL_CHALLENGE: "FLL Challenge",
   FTC: "FTC (FIRST Tech Challenge)",
   FRC: "FRC (FIRST Robotics Competition)",
+  VEX: "VEX Robotics",
 };
 
 /** Compact program labels for chips/tags. */
@@ -23,6 +24,7 @@ export const PROGRAM_SHORT_LABELS: Record<FirstProgram, string> = {
   FLL_CHALLENGE: "FLL Challenge",
   FTC: "FTC",
   FRC: "FRC",
+  VEX: "VEX",
 };
 
 export const STAGE_LABELS: Record<TeamStage, string> = {

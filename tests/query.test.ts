@@ -49,7 +49,7 @@ describe("URL search params", () => {
   });
 
   it("ignores and reports unknown values", () => {
-    const { query, invalid } = parseGrantQuery(new URLSearchParams("program=VEX&location=ZZ&sort=random&closed=maybe"));
+    const { query, invalid } = parseGrantQuery(new URLSearchParams("program=BEST&location=ZZ&sort=random&closed=maybe"));
     assert.deepEqual(invalid.sort(), ["closed", "location", "program", "sort"]);
     assert.deepEqual(query, { sort: "due", showClosed: true, payFirstOnly: false });
   });

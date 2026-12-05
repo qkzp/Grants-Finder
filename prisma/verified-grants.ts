@@ -2605,14 +2605,7 @@ export const verifiedExpansionGrants: SeedGrant[] = [
       "SIBLING"
     ],
     "eligibleStates": [
-      "CA",
-      "CO",
-      "FL",
-      "IL",
-      "MA",
-      "MD",
-      "TX",
-      "UT"
+      "NATIONAL"
     ],
     "fundingCategories": [
       "DIRECT_CASH"
@@ -2623,7 +2616,8 @@ export const verifiedExpansionGrants: SeedGrant[] = [
       "Outcome reporting required"
     ],
     "confirmationNeeded": [
-      "Priority areas: Baltimore, Boston, Chicagoland, Dallas, Salt Lake City, South Florida, Southern California and Westminster, CO",
+      "Priority areas are Baltimore, Boston, Chicagoland, Dallas, Salt Lake City, South Florida, Southern California and Westminster, CO; Delaware is not one, so confirm a Delaware school is competitive",
+      "Confirm that MOT Charter appears in the NCES school list",
       "Equipment should not be most of the budget, and event sponsorships are not funded",
       "Audited financial statements may be requested",
       "A private school must appear in NCES"
@@ -2634,7 +2628,7 @@ export const verifiedExpansionGrants: SeedGrant[] = [
     ],
     "applicationUrl": "https://www.motorolasolutions.com/en_us/about/motorola-solutions-foundation/annual-grants.html",
     "sourceUrl": "https://www.motorolasolutions.com/content/dam/msi/docs/foundation/grants-faq.pdf",
-    "lastVerifiedAt": "2026-11-29"
+    "lastVerifiedAt": "2026-12-05"
   },
   {
     "seedKey": "msoe-first-team-sponsorship",

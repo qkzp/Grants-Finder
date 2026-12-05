@@ -11,7 +11,10 @@ import { STATE_CODES } from "../src/lib/grants/labels";
 import { toGrantWriteData } from "../src/lib/grants/serialize";
 import { NATIONAL, type SeedGrant } from "../src/lib/grants/types";
 import { createPrismaClient } from "../src/lib/prisma";
-import { seedGrants } from "./seed-data";
+import { schoolGrants } from "./school-grants";
+import { seedGrants as allGrants } from "./seed-data";
+
+const seedGrants = schoolGrants(allGrants);
 
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

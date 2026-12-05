@@ -3,6 +3,7 @@
  * truth; every record is validated here so a bad edit fails the build.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { schoolGrants } from "../../prisma/school-grants";
 import { seedGrants } from "../../prisma/seed-data";
 import { isValidIsoDate } from "../../src/lib/grants/dates";
 
@@ -26,5 +27,9 @@ if (problems.length) {
 
 const out = new URL("../public/", import.meta.url);
 mkdirSync(out, { recursive: true });
-writeFileSync(new URL("grants.json", out), JSON.stringify(seedGrants));
-console.log(`Wrote ${seedGrants.length} grants to public/grants.json`);
+mkdirSync(new URL("../../data/", import.meta.url), { recursive: true });
+const grants = schoolGrants(seedGrants);
+writeFileSync(new URL("grants.json", out), JSON.stringify(grants));
+// The committed, readable copy of the same list, for loading into a database.
+writeFileSync(new URL("../../data/delaware-grants.json", import.meta.url), `${JSON.stringify(grants, null, 2)}\n`);
+console.log(`Wrote ${grants.length} grants to public/grants.json and data/delaware-grants.json`);

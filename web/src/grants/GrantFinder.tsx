@@ -2,15 +2,12 @@ import { todayInNewYork } from "@core/grants/dates";
 import { formatDueDate, formatEligibleStates, formatOpenDate } from "@core/grants/format";
 import {
   FUNDING_LABELS,
-  ORG_TYPE_LABELS,
   PROGRAM_LABELS,
   PROGRAM_SHORT_LABELS,
   SORT_LABELS,
   SOURCE_CHANNEL_LABELS,
   STAGE_LABELS,
   STATUS_LABELS,
-  US_STATES,
-  NATIONAL_ONLY_LABEL,
   stateName,
 } from "@core/grants/labels";
 import { matchesProfile, matchesSearch, sortGrants } from "@core/grants/match";
@@ -27,6 +24,17 @@ import styles from "./GrantFinder.module.css";
 import { Submissions } from "./Submissions";
 
 const PAGE = 25;
+
+// This site is for one school: MOT Charter High School in Middletown, Delaware.
+const SCHOOL = { orgType: "PUBLIC_CHARTER_SCHOOL", location: "DE" } as const;
+const PROGRAMS = (["FTC", "VEX"] as const).map((p): ["FTC" | "VEX", string] => [p, PROGRAM_LABELS[p]]);
+const STAGES = (["ROOKIE", "SECOND_YEAR", "VETERAN"] as const).map(
+  (s): ["ROOKIE" | "SECOND_YEAR" | "VETERAN", string] => [s, STAGE_LABELS[s]],
+);
+
+/** Every listed grant covers Delaware, so other states are not named. */
+const whereText = (states: string[]) =>
+  states.includes("NATIONAL") ? formatEligibleStates(states) : states.length === 1 ? "Delaware" : "Delaware and other states";
 
 function Filter<T extends string>(props: {
   label: string;
@@ -89,7 +97,8 @@ export function GrantFinder({ session }: { session: Session }) {
       (g) =>
         (filters.showClosed || g.status !== "CLOSED") &&
         (!filters.payFirstOnly || g.doNotPayRegistrationFirst) &&
-        matchesProfile(g, profileOf(filters)) &&
+        g.eligiblePrograms.some((p) => p === "FTC" || p === "VEX") &&
+        matchesProfile(g, { ...profileOf(filters), ...SCHOOL }) &&
         matchesSearch(g, search, stateName),
     );
     return sortGrants(matched, filters.sort, today);
@@ -109,15 +118,11 @@ export function GrantFinder({ session }: { session: Session }) {
       <div className="fields">
         <label className="wide">
           Search
-          <input type="search" maxLength={80} value={filters.search ?? ""} placeholder="Sponsor, title or state"
+          <input type="search" maxLength={80} value={filters.search ?? ""} placeholder="Sponsor or title"
             onChange={(e) => update({ search: e.target.value || undefined })} />
         </label>
-        <Filter label="Program" value={filters.program} options={entries(PROGRAM_LABELS)} onChange={(program) => update({ program })} />
-        <Filter label="Team stage" value={filters.stage} options={entries(STAGE_LABELS)} onChange={(stage) => update({ stage })} />
-        <Filter label="Organization" value={filters.orgType} options={entries(ORG_TYPE_LABELS)} onChange={(orgType) => update({ orgType })} />
-        <Filter label="State" value={filters.location}
-          options={[["NATIONAL", NATIONAL_ONLY_LABEL], ...US_STATES.map((s): [string, string] => [s.code, s.name])]}
-          onChange={(location) => update({ location })} />
+        <Filter label="Program" value={filters.program} options={PROGRAMS} onChange={(program) => update({ program })} />
+        <Filter label="Team stage" value={filters.stage} options={STAGES} onChange={(stage) => update({ stage })} />
         <Filter label="Funding" value={filters.funding} options={entries(FUNDING_LABELS)} onChange={(funding) => update({ funding })} />
         <label>
           Sort by
@@ -135,7 +140,7 @@ export function GrantFinder({ session }: { session: Session }) {
           <input type="checkbox" checked={filters.payFirstOnly} onChange={(e) => update({ payFirstOnly: e.target.checked })} />
           Only grants lost if you pay FIRST registration first
         </label>
-        <button onClick={() => update({ ...DEFAULT_QUERY, search: undefined, program: undefined, stage: undefined, orgType: undefined, location: undefined, funding: undefined })}>
+        <button onClick={() => update({ ...DEFAULT_QUERY, search: undefined, program: undefined, stage: undefined, funding: undefined })}>
           Clear filters
         </button>
       </div>
@@ -149,7 +154,7 @@ export function GrantFinder({ session }: { session: Session }) {
           <li key={g.id} className={styles.item}>
             <div>
               <button className={styles.title} onClick={() => setOpen(g)}>{g.title}</button>
-              <div className="muted">{g.organization} · {formatEligibleStates(g.eligibleStates)}</div>
+              <div className="muted">{g.organization} · {whereText(g.eligibleStates)}</div>
               {g.doNotPayRegistrationFirst && <div className={styles.warn}>Do not pay FIRST registration yet</div>}
               {g.isCommunitySubmission && <div className="muted">Community submission</div>}
             </div>
@@ -187,7 +192,7 @@ function Detail({ grant: g }: { grant: GrantDTO }) {
         Opens: {formatOpenDate(g)}<br />
         Due: {formatDueDate(g)}<br />
         Programs: {g.eligiblePrograms.map((p) => PROGRAM_SHORT_LABELS[p]).join(", ")}<br />
-        Where: {formatEligibleStates(g.eligibleStates, 60)}
+        Where: {whereText(g.eligibleStates)}
       </p>
       {list("Verify before applying", g.confirmationNeeded)}
       {list("Who qualifies", g.qualifications)}

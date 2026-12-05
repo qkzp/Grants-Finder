@@ -59,7 +59,7 @@ The specific facts for the examples above change often: service areas, amounts, 
 - Scholarships or awards to **individual students** rather than teams or organizations.
 - Grants for causes unrelated to youth, education or STEM.
 - Programs that require a **purchase, entry fee or paid membership** to apply.
-- "Grants" that are actually discounts, coupons or affiliate offers. A real in-kind sponsorship, such as free parts or software, is fine.
+- Coupons and affiliate offers. Team discounts from robotics suppliers are allowed (decided 2026-12-05) when the title or amount says "discount". Real in-kind sponsorship, such as free parts or software, is fine.
 - Programs for which you can't find an official source page.
 - One-time programs that have ended and will not recur.
 - Anything aimed only at outside the U.S. (the directory covers the 50 states and D.C.).

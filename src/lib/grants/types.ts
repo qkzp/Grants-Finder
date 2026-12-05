@@ -5,7 +5,7 @@
  * (a compile-time check in src/lib/grants/serialize.ts keeps them in sync).
  */
 
-export const FIRST_PROGRAMS = ["FLL_EXPLORE", "FLL_CHALLENGE", "FTC", "FRC"] as const;
+export const FIRST_PROGRAMS = ["FLL_EXPLORE", "FLL_CHALLENGE", "FTC", "FRC", "VEX"] as const;
 export type FirstProgram = (typeof FIRST_PROGRAMS)[number];
 
 export const TEAM_STAGES = ["ROOKIE", "SECOND_YEAR", "VETERAN", "SIBLING"] as const;
