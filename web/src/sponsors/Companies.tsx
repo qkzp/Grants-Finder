@@ -8,8 +8,11 @@ import {
   CHANNELS,
   CHANNEL_LABEL,
   STATUSES,
+  NO_REPLY_DAYS,
   STATUS_LABEL,
+  dollars,
   nameKey,
+  parseDollars,
   type Company,
   type CompanyInput,
   type Outreach,
@@ -18,8 +21,19 @@ import {
 
 const EMPTY: CompanyInput = {
   name: "", website: "", contactName: "", contactEmail: "", contactPhone: "",
-  notes: "", status: "planned", followUpOn: "",
+  notes: "", status: "planned", followUpOn: "", packetSentOn: "", tier: "", amountCents: 0,
 };
+
+/** "2026-12-01" plus n days, as a date string. */
+function addDays(day: string, n: number): string {
+  const d = new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Packet went out at least NO_REPLY_DAYS ago and the company is still on "Packet sent". */
+const noReply = (c: Company, today: string) =>
+  c.status === "packet_sent" && !!c.packetSentOn && addDays(c.packetSentOn, NO_REPLY_DAYS) <= today;
 
 function CompanyFields({ value }: { value: CompanyInput }) {
   return (
@@ -34,20 +48,41 @@ function CompanyFields({ value }: { value: CompanyInput }) {
           {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
         </select>
       </label>
+      <label>Packet sent on<input name="packetSentOn" type="date" defaultValue={value.packetSentOn ?? ""} /></label>
       <label>Follow up on<input name="followUpOn" type="date" defaultValue={value.followUpOn} /></label>
+      <label>Tier<input name="tier" maxLength={60} defaultValue={value.tier ?? ""} placeholder="Gold, Silver, Bronze…" /></label>
+      <label>Amount they’re giving ($)<input name="amount" inputMode="decimal" defaultValue={value.amountCents ? String(value.amountCents / 100) : ""} placeholder="0" /></label>
       <label className="wide">Notes<textarea name="notes" rows={5} maxLength={4000} defaultValue={value.notes} /></label>
     </div>
   );
 }
 
-const readCompany = (form: FormData) =>
-  Object.fromEntries(Object.keys(EMPTY).map((key) => [key, String(form.get(key) ?? "")])) as CompanyInput;
+function readCompany(form: FormData): CompanyInput {
+  const input = Object.fromEntries(
+    Object.keys(EMPTY).filter((key) => key !== "amountCents").map((key) => [key, String(form.get(key) ?? "")]),
+  ) as unknown as CompanyInput;
+  const amount = String(form.get("amount") ?? "").trim();
+  input.amountCents = amount ? (parseDollars(amount) ?? Number.NaN) : 0;
+  // Moving a company to "Packet sent" starts the no-reply clock today unless a date was given.
+  if (input.status === "packet_sent" && !input.packetSentOn) input.packetSentOn = todayInNewYork();
+  return input;
+}
+
+const GROUPS: { key: string; label: string; test: (c: Company, today: string) => boolean }[] = [
+  { key: "not-emailed", label: "Haven’t received the email", test: (c) => c.status === "planned" },
+  { key: "contacted", label: "Contacted", test: (c) => c.status !== "planned" },
+  { key: "packet", label: "Packet sent", test: (c) => c.status === "packet_sent" },
+  { key: "no-reply", label: `No response ${NO_REPLY_DAYS}+ days after packet`, test: noReply },
+  { key: "accepted", label: "Accepted", test: (c) => c.status === "sponsored" },
+  { key: "declined", label: "Declined", test: (c) => c.status === "declined" },
+];
 
 export function Companies({ me }: { me: Me }) {
   const { rows, error } = useRows<Company>(inTeam(me, "companies"), { field: "name" });
   const [adding, setAdding] = useState(false);
   const [filter, setFilter] = useState("");
   const [mine, setMine] = useState(false);
+  const [group, setGroup] = useState("");
   const action = useAction();
   const today = todayInNewYork();
 
@@ -60,8 +95,10 @@ export function Companies({ me }: { me: Me }) {
     if (await action.run(() => addCompany(me, input, form.get("claim") === "on"))) setAdding(false);
   }
 
+  const groupTest = GROUPS.find((g) => g.key === group)?.test;
+  const accepted = (rows ?? []).filter((c) => c.status === "sponsored");
   const visible = (rows ?? []).filter(
-    (c) => (!mine || c.claimedBy === me.uid) && c.name.toLowerCase().includes(filter.trim().toLowerCase()),
+    (c) => (!mine || c.claimedBy === me.uid) && (!groupTest || groupTest(c, today)) && c.name.toLowerCase().includes(filter.trim().toLowerCase()),
   );
   const due = (rows ?? []).filter((c) => c.followUpOn && c.followUpOn <= today && c.status !== "declined");
 
@@ -74,12 +111,25 @@ export function Companies({ me }: { me: Me }) {
           {due.map((c, i) => <span key={c.id}>{i > 0 && ", "}<a href={`#/teams/${me.teamId}/companies/${c.id}`}>{c.name}</a></span>)}
         </p>
       )}
+      {rows && rows.length > 0 && (
+        <div className="row" role="group" aria-label="Show companies by stage">
+          <button aria-pressed={group === ""} className={group === "" ? "primary" : ""} onClick={() => setGroup("")}>All ({rows.length})</button>
+          {GROUPS.map((g) => (
+            <button key={g.key} aria-pressed={group === g.key} className={group === g.key ? "primary" : ""} onClick={() => setGroup(g.key)}>
+              {g.label} ({rows.filter((c) => g.test(c, today)).length})
+            </button>
+          ))}
+        </div>
+      )}
+      {accepted.length > 0 && (
+        <p><strong>Accepted total:</strong> {dollars(accepted.reduce((sum, c) => sum + (c.amountCents ?? 0), 0))} from {accepted.length} {accepted.length === 1 ? "company" : "companies"}</p>
+      )}
       <div className="row">
         <button className="primary" onClick={() => setAdding(true)}>Add a company</button>
         <button disabled={!rows?.length}
           onClick={() => downloadCsv("companies.csv",
-            ["Company", "Website", "Contact", "Email", "Phone", "Status", "Follow up", "Claimed by", "Notes"],
-            visible.map((c) => [c.name, c.website, c.contactName, c.contactEmail, c.contactPhone, STATUS_LABEL[c.status], c.followUpOn, c.claimedByName, c.notes]))}>
+            ["Company", "Website", "Contact", "Email", "Phone", "Status", "Packet sent", "Tier", "Amount", "Follow up", "Claimed by", "Notes"],
+            visible.map((c) => [c.name, c.website, c.contactName, c.contactEmail, c.contactPhone, STATUS_LABEL[c.status], c.packetSentOn ?? "", c.tier ?? "", c.amountCents ? dollars(c.amountCents) : "", c.followUpOn, c.claimedByName, c.notes]))}>
           Download CSV
         </button>
         <label className="check"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} />Only mine</label>
@@ -95,6 +145,9 @@ export function Companies({ me }: { me: Me }) {
             <a href={`#/teams/${me.teamId}/companies/${c.id}`}><strong>{c.name}</strong></a>
             <div className="muted">
               {STATUS_LABEL[c.status]}
+              {noReply(c, today) && <strong> · no response since {c.packetSentOn}</strong>}
+              {c.tier && ` · ${c.tier} tier`}
+              {c.amountCents ? ` · ${dollars(c.amountCents)}` : ""}
               {c.claimedByName && ` · ${c.claimedByName} is handling it`}
               {c.followUpOn && ` · follow up ${c.followUpOn}`}
             </div>

@@ -130,7 +130,7 @@ service cloud.firestore {
       // ---- Companies --------------------------------------------------------
       function validCompany(d) {
         return d.keys().hasOnly(['name', 'website', 'contactName', 'contactEmail', 'contactPhone',
-            'notes', 'status', 'followUpOn', 'claimedBy', 'claimedByName', 'createdBy', 'createdAt',
+            'notes', 'status', 'followUpOn', 'packetSentOn', 'tier', 'amountCents', 'claimedBy', 'claimedByName', 'createdBy', 'createdAt',
             'updatedBy', 'updatedAt'])
           && filled(d.name, 200)
           && str(d.website, 500)
@@ -138,8 +138,12 @@ service cloud.firestore {
           && str(d.contactEmail, 200)
           && str(d.contactPhone, 60)
           && str(d.notes, 4000)
-          && d.status in ['planned', 'contacted', 'replied', 'declined', 'sponsored']
+          && d.status in ['planned', 'contacted', 'packet_sent', 'replied', 'declined', 'sponsored']
           && day(d.followUpOn)
+          && day(d.get('packetSentOn', ''))
+          && str(d.get('tier', ''), 60)
+          && d.get('amountCents', 0) is int && d.get('amountCents', 0) >= 0
+          && d.get('amountCents', 0) <= 100000000000
           && str(d.claimedBy, 128)
           && str(d.claimedByName, 100)
           && d.updatedBy == request.auth.uid
@@ -180,7 +184,7 @@ service cloud.firestore {
                 'recordedBy', 'recordedByName', 'createdAt'])
             && day(request.resource.data.occurredOn) && request.resource.data.occurredOn != ''
             && request.resource.data.channel in ['email', 'phone', 'in_person', 'web_form', 'other']
-            && request.resource.data.status in ['planned', 'contacted', 'replied', 'declined', 'sponsored']
+            && request.resource.data.status in ['planned', 'contacted', 'packet_sent', 'replied', 'declined', 'sponsored']
             && str(request.resource.data.note, 20000)
             && request.resource.data.recordedBy == request.auth.uid
             && str(request.resource.data.recordedByName, 100)

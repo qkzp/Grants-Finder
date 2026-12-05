@@ -99,7 +99,8 @@ export async function logOutreach(me: Me, companyId: string, input: OutreachInpu
     recordedByName: me.name,
     createdAt: serverTimestamp(),
   });
-  batch.update(doc(db(), inTeam(me, "companies", companyId)), { status: entry.status, ...stamp(me) });
+  const packet = entry.status === "packet_sent" ? { packetSentOn: entry.occurredOn } : {};
+  batch.update(doc(db(), inTeam(me, "companies", companyId)), { status: entry.status, ...packet, ...stamp(me) });
   await batch.commit();
 }
 

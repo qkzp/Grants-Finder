@@ -44,7 +44,7 @@ export interface Existing {
 const MAX_OUTREACH = 200;
 const MAX_AWARDS = 100;
 
-const RANK: Record<Status, number> = { planned: 0, contacted: 1, replied: 2, declined: 3, sponsored: 4 };
+const RANK: Record<Status, number> = { planned: 0, contacted: 1, packet_sent: 2, replied: 3, declined: 4, sponsored: 5 };
 const AMOUNT = /^\$?\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?\s*\$?$/;
 
 const fold = (value: string) => value.trim().replace(/\s+/g, " ").toLowerCase();

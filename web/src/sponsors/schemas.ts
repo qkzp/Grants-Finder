@@ -4,14 +4,17 @@
  */
 import { z } from "zod";
 
-export const STATUSES = ["planned", "contacted", "replied", "declined", "sponsored"] as const;
+export const STATUSES = ["planned", "contacted", "packet_sent", "replied", "declined", "sponsored"] as const;
 export const STATUS_LABEL = {
-  planned: "Planned",
-  contacted: "Contacted",
+  planned: "Not emailed yet",
+  contacted: "Emailed",
+  packet_sent: "Packet sent",
   replied: "Replied",
   declined: "Declined",
-  sponsored: "Sponsored",
+  sponsored: "Accepted",
 } as const;
+/** Days after the packet goes out before a silent company counts as "no response". */
+export const NO_REPLY_DAYS = 4;
 export const CHANNELS = ["email", "phone", "in_person", "web_form", "other"] as const;
 export const CHANNEL_LABEL = {
   email: "Email",
@@ -40,6 +43,9 @@ export const companyInput = z.object({
   notes: text(4000),
   status: z.enum(STATUSES),
   followUpOn: day,
+  packetSentOn: day.default(""),
+  tier: text(60).default(""),
+  amountCents: z.number().int().min(0).max(MAX_CENTS, "That amount looks too large.").default(0),
 });
 export type CompanyInput = z.infer<typeof companyInput>;
 export type Company = CompanyInput & { id: string; claimedBy: string; claimedByName: string };
